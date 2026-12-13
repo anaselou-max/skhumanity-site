@@ -560,6 +560,282 @@
       en: "Back to the website"
     },
 
+    /* ---------- Suivi du chantier : lien dans les menus et bandeau de l'accueil ---------- */
+    "nav.le-chantier": {
+      fr: "Le chantier",
+      en: "Construction"
+    },
+    "pied.suivi-du-chantier": {
+      fr: "Suivi du chantier",
+      en: "Construction updates"
+    },
+    "accueil-chantier.kicker": {
+      fr: "En direct du chantier",
+      en: "Live from the site"
+    },
+    "accueil-chantier.titre": {
+      fr: "Le chantier de Dar As Sakina a commencé",
+      en: "Construction of Dar As Sakina has begun"
+    },
+    "accueil-chantier.texte": {
+      fr: "Grâce à vous, l'orphelinat sort de terre à Rangpur. Nous publions chaque étape du chantier en photos et en vidéos, envoyées directement du terrain : venez voir, de vos propres yeux, ce que votre don est en train de construire.",
+      en: "Thanks to you, the orphanage is rising from the ground in Rangpur. We publish every stage of the construction in photos and videos, sent straight from the site: come and see, with your own eyes, what your donation is building."
+    },
+    "accueil-chantier.bouton": {
+      fr: "Suivre le chantier",
+      en: "Follow the construction"
+    },
+    "accueil-chantier.derniere": {
+      fr: "Dernière étape publiée : {x}",
+      en: "Latest stage published: {x}"
+    },
+
+    /* ---------- Page Suivi du chantier (/chantier) ---------- */
+    "chantier.meta.title": {
+      fr: "Suivi du chantier Dar As Sakina · Suleyman & Kabir Humanity",
+      en: "Dar As Sakina construction updates · Suleyman & Kabir Humanity"
+    },
+    "chantier.meta.desc": {
+      fr: "Photos et vidéos de chaque étape de la construction de l'orphelinat Dar As Sakina à Rangpur, au Bangladesh, financé par vos dons.",
+      en: "Photos and videos of every stage in the construction of the Dar As Sakina orphanage in Rangpur, Bangladesh, funded by your donations."
+    },
+    "chantier.meta.og": {
+      fr: "Dar As Sakina : suivez le chantier, étape par étape",
+      en: "Dar As Sakina: follow the construction, stage by stage"
+    },
+    "chantier.kicker": {
+      fr: "Suivi du chantier · Rangpur, Bangladesh",
+      en: "Construction updates · Rangpur, Bangladesh"
+    },
+    "chantier.h1": {
+      fr: "Dar As Sakina, <span class=\"soft\">brique après brique</span>",
+      en: "Dar As Sakina, <span class=\"soft\">brick by brick</span>"
+    },
+    "chantier.lead": {
+      fr: "Vous avez financé cet orphelinat : ici, vous le voyez sortir de terre. Chaque étape est publiée avec ses photos et ses vidéos, envoyées directement du terrain, jusqu'au jour où les 60 enfants pousseront la porte de leur nouvelle maison.",
+      en: "You funded this orphanage: here, you can watch it rise. Every stage is published with its photos and videos, sent straight from the site, until the day the 60 children open the door to their new home."
+    },
+    "chantier.voir-derniere": {
+      fr: "Voir la dernière étape",
+      en: "See the latest stage"
+    },
+    "chantier.reg-avancement": {
+      fr: "Avancement",
+      en: "Progress"
+    },
+    "chantier.reg-medias": {
+      fr: "Publiés depuis le terrain",
+      en: "Published from the site"
+    },
+    "chantier.reg-maj": {
+      fr: "Dernière mise à jour",
+      en: "Last update"
+    },
+    "chantier.etape-sur": {
+      fr: "Étape {n} sur {t}",
+      en: "Stage {n} of {t}"
+    },
+    "chantier.etape": {
+      fr: "Étape {n}",
+      en: "Stage {n}"
+    },
+    "chantier.photo-1": {
+      fr: "{n} photo",
+      en: "{n} photo"
+    },
+    "chantier.photos": {
+      fr: "{n} photos",
+      en: "{n} photos"
+    },
+    "chantier.video-1": {
+      fr: "{n} vidéo",
+      en: "{n} video"
+    },
+    "chantier.videos": {
+      fr: "{n} vidéos",
+      en: "{n} videos"
+    },
+    "chantier.prochaine": {
+      fr: "Prochaine étape : {x}",
+      en: "Next stage: {x}"
+    },
+    "chantier.tout-termine": {
+      fr: "Toutes les étapes sont terminées. Alhamdoulillah.",
+      en: "Every stage is complete. Alhamdulillah."
+    },
+    "chantier.statut.terminee": {
+      fr: "Terminée",
+      en: "Complete"
+    },
+    "chantier.statut.en-cours": {
+      fr: "En cours",
+      en: "In progress"
+    },
+    "chantier.statut.a-venir": {
+      fr: "À venir",
+      en: "Coming up"
+    },
+    "chantier.avancement.kicker": {
+      fr: "Avancement",
+      en: "Progress"
+    },
+    "chantier.avancement.titre": {
+      fr: "Où en est le chantier ?",
+      en: "How far along is the construction?"
+    },
+    "chantier.avancement.texte": {
+      fr: "Le dessin de l'orphelinat se complète à chaque étape franchie. En pointillés : ce qu'il reste à construire, avec votre aide.",
+      en: "The drawing of the orphanage fills in with every stage completed. Dotted lines show what is still to be built, with your help."
+    },
+    "chantier.aria-dessin": {
+      fr: "Dessin de l'orphelinat : {p} étape(s) terminée(s) sur {t}.",
+      en: "Drawing of the orphanage: {p} of {t} stage(s) complete."
+    },
+    "chantier.pancarte.kicker": {
+      fr: "Notre repère de transparence",
+      en: "Our mark of transparency"
+    },
+    "chantier.pancarte.titre": {
+      fr: "Cette pancarte vous accompagne jusqu'à l'inauguration",
+      en: "This banner stays with you until opening day"
+    },
+    "chantier.pancarte.texte": {
+      fr: "Elle apparaît sur les photos et les vidéos de chaque étape, du premier coup de pelle jusqu'à l'arrivée des enfants. Quand vous la voyez, vous savez que l'image vient bien du chantier Dar As Sakina, celui que vos dons construisent.",
+      en: "It appears in the photos and videos of every stage, from the first spade of earth to the day the children arrive. When you see it, you know the picture really comes from the Dar As Sakina site — the one your donations are building."
+    },
+    "chantier.pancarte.p1-titre": {
+      fr: "La même pancarte, à chaque étape",
+      en: "The same banner at every stage"
+    },
+    "chantier.pancarte.p1": {
+      fr: "Un repère visuel unique, pour reconnaître le chantier au premier coup d'œil.",
+      en: "One visual marker, so you can recognise the site at a glance."
+    },
+    "chantier.pancarte.p2-titre": {
+      fr: "Des images envoyées du terrain",
+      en: "Pictures sent from the site"
+    },
+    "chantier.pancarte.p2": {
+      fr: "Photos et vidéos transmises par l'ONG El Habib, notre partenaire sur place.",
+      en: "Photos and videos sent by NGO El Habib, our partner on the ground."
+    },
+    "chantier.pancarte.p3-titre": {
+      fr: "Un journal ouvert à tous",
+      en: "A journal open to everyone"
+    },
+    "chantier.pancarte.p3": {
+      fr: "Chaque étape reste en ligne, du premier jour jusqu'à l'inauguration.",
+      en: "Every stage stays online, from day one until opening day."
+    },
+    "chantier.pancarte.alt": {
+      fr: "Pancarte officielle du chantier : dessin de l'orphelinat Dar As Sakina, « La Maison de la Sérénité », Rangpur, Bangladesh, avec le logo Suleyman & Kabir Humanity",
+      en: "Official construction banner: drawing of the Dar As Sakina orphanage, “The House of Serenity”, Rangpur, Bangladesh, with the Suleyman & Kabir Humanity logo"
+    },
+    "chantier.pancarte.legende": {
+      fr: "La pancarte officielle du chantier",
+      en: "The official construction banner"
+    },
+    "chantier.journal.kicker": {
+      fr: "Journal du chantier",
+      en: "Construction journal"
+    },
+    "chantier.journal.titre": {
+      fr: "Chaque étape, en photos et en vidéos",
+      en: "Every stage, in photos and videos"
+    },
+    "chantier.journal.texte": {
+      fr: "De la plus récente à la plus ancienne. Touchez une photo pour l'agrandir.",
+      en: "From the most recent to the oldest. Tap a photo to enlarge it."
+    },
+    "chantier.chargement": {
+      fr: "Chargement du journal du chantier…",
+      en: "Loading the construction journal…"
+    },
+    "chantier.vide": {
+      fr: "Les premières photos du chantier arrivent très bientôt, inch'Allah.",
+      en: "The first photos from the site are coming very soon, insha'Allah."
+    },
+    "chantier.plus-photos": {
+      fr: "+{n}",
+      en: "+{n}"
+    },
+    "chantier.voir-tout": {
+      fr: "Voir les {n} photos",
+      en: "See all {n} photos"
+    },
+    "chantier.agrandir": {
+      fr: "Agrandir la photo : {x}",
+      en: "Enlarge photo: {x}"
+    },
+    "chantier.agrandir-sans": {
+      fr: "Agrandir la photo {i} sur {n}",
+      en: "Enlarge photo {i} of {n}"
+    },
+    "chantier.lire-video": {
+      fr: "Lire la vidéo",
+      en: "Play the video"
+    },
+    "chantier.video-youtube": {
+      fr: "Vidéo hébergée sur YouTube : elle se charge quand vous la lancez.",
+      en: "Video hosted on YouTube: it only loads when you press play."
+    },
+    "chantier.partager-etape": {
+      fr: "Partager cette étape",
+      en: "Share this stage"
+    },
+    "chantier.share-msg": {
+      fr: "Dar As Sakina, {x} : regardez les photos du chantier de l'orphelinat que nos dons construisent au Bangladesh. {url}",
+      en: "Dar As Sakina, {x}: see the photos from the orphanage our donations are building in Bangladesh. {url}"
+    },
+    "chantier.a-venir.kicker": {
+      fr: "La suite",
+      en: "What comes next"
+    },
+    "chantier.a-venir.titre": {
+      fr: "Les prochaines étapes",
+      en: "The next stages"
+    },
+    "chantier.a-venir.texte": {
+      fr: "Elles seront publiées ici, avec leurs photos et leurs vidéos, au fil de la construction.",
+      en: "They will be published here, with their photos and videos, as construction progresses."
+    },
+    "chantier.cta.titre": {
+      fr: "Le chantier avance grâce à vous",
+      en: "The construction moves forward thanks to you"
+    },
+    "chantier.cta.texte": {
+      fr: "La phase 1 est financée. Votre don finance maintenant la suite du projet : les kits d'hygiène des 60 enfants, puis la mosquée et le puits du village.",
+      en: "Phase 1 is funded. Your donation now funds the rest of the project: hygiene kits for the 60 children, then the village mosque and well."
+    },
+    "chantier.cta.projet": {
+      fr: "Découvrir tout le projet",
+      en: "Discover the whole project"
+    },
+    "chantier.dock": {
+      fr: "Chantier : étape {n} sur {t}",
+      en: "Construction: stage {n} of {t}"
+    },
+    "chantier.lb.aria": {
+      fr: "Visionneuse de photos",
+      en: "Photo viewer"
+    },
+    "chantier.lb.fermer": {
+      fr: "Fermer",
+      en: "Close"
+    },
+    "chantier.lb.prec": {
+      fr: "Photo précédente",
+      en: "Previous photo"
+    },
+    "chantier.lb.suiv": {
+      fr: "Photo suivante",
+      en: "Next photo"
+    },
+    "chantier.noscript": {
+      fr: "Le journal du chantier a besoin de JavaScript pour afficher les photos et les vidéos.",
+      en: "The construction journal needs JavaScript to show the photos and videos."
+    },
+
     /* ---------- Textes générés par le script ---------- */
     "js.donors": {
       fr: "{n} donateurs déjà mobilisés",
