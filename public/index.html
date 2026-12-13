@@ -280,6 +280,27 @@
     .cap-desk{display:block; position:absolute; left:0; bottom:12px; max-width:160px; font-size:.8125rem; line-height:1.45; color:var(--ink-3);}
   }
 
+  /* ============ EN DIRECT DU CHANTIER (bandeau vers /chantier, sans photo) ============ */
+  .live{padding:56px 0; background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .live-grid{display:grid; gap:28px;}
+  .live-kicker{display:inline-flex; align-items:center; gap:10px; margin-bottom:14px; font:500 .9375rem/1.4 var(--sans); color:var(--gold-ink);}
+  .live-dot{position:relative; width:8px; height:8px; border-radius:50%; background:var(--gold);}
+  .live-dot::after{content:""; position:absolute; inset:-5px; border-radius:50%; border:1px solid var(--gold); animation:live-ping 2s var(--ease) infinite;}
+  @keyframes live-ping{0%{transform:scale(.4); opacity:.9;} 100%{transform:scale(1.6); opacity:0;}}
+  .live h2{margin-bottom:14px; font:400 clamp(1.75rem, 3.6vw, 2.5rem)/1.12 var(--serif); letter-spacing:-.02em; color:var(--ink); text-wrap:balance; font-variation-settings:'opsz' 48;}
+  .live .lead{font-size:1rem;}
+  .live-card{padding:20px; border-radius:16px; background:var(--paper); border:1px solid var(--line);}
+  .live-steps{--mortar:4px; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); margin-bottom:12px; --brick-empty:var(--paper-2); --brick-line:rgba(22,32,27,.08); --brick-partial:rgba(174,139,83,.5);}
+  .live-steps .brick{aspect-ratio:2.6 / 1;}
+  .live-meta{display:flex; justify-content:space-between; gap:12px; margin-bottom:6px; font-size:.8125rem; color:var(--ink-3);}
+  .live-last{min-height:1.5em; margin-bottom:18px; font:500 1rem/1.45 var(--serif); color:var(--ink); font-variation-settings:'opsz' 24;}
+  .live-card .btn{width:100%;}
+  @media (min-width:960px){
+    .live{padding:72px 0;}
+    .live-grid{grid-template-columns:minmax(0, 1.15fr) minmax(0, .85fr); gap:96px; align-items:center;}
+    .live-card{padding:28px;}
+  }
+
   /* ============ BRIQUES ============ */
   .bricks{display:grid; gap:var(--mortar, 4px);}
   .brick{
@@ -589,6 +610,7 @@
     <div class="nav-right">
       <nav class="nav-links" aria-label="Navigation principale" data-i18n-aria="nav.aria-navigation-principale">
         <a href="#projet" data-i18n="nav.le-projet">Le projet</a>
+        <a href="/chantier" data-i18n="nav.le-chantier">Le chantier</a>
         <a href="#transparence" data-i18n="nav.transparence">Transparence</a>
         <a href="https://www.cotizup.com/@suleyman-et-kabir-humanity/sadaka-jarya-orphelins-mosquee" target="_blank" rel="noopener" class="btn nav-cta" data-i18n="nav.faire-un-don">Faire un don</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -612,6 +634,7 @@
     </a>
     <nav class="nav-links" aria-label="Navigation (barre fixe)" data-i18n-aria="nav.aria-navigation-barre-fixe">
       <a href="#projet" data-i18n="nav.le-projet">Le projet</a>
+        <a href="/chantier" data-i18n="nav.le-chantier">Le chantier</a>
       <a href="#transparence" data-i18n="nav.transparence">Transparence</a>
       <a href="https://www.cotizup.com/@suleyman-et-kabir-humanity/sadaka-jarya-orphelins-mosquee" target="_blank" rel="noopener" class="btn nav-cta" data-i18n="nav.faire-un-don">Faire un don</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -636,6 +659,7 @@
   </div>
   <nav class="wrap sheet-links" aria-label="Menu mobile" data-i18n-aria="nav.aria-menu-mobile">
     <a href="#projet" data-i18n="nav.le-projet">Le projet</a>
+        <a href="/chantier" data-i18n="nav.le-chantier">Le chantier</a>
     <a href="#transparence" data-i18n="nav.transparence">Transparence</a>
     <a href="https://www.cotizup.com/@suleyman-et-kabir-humanity/sadaka-jarya-orphelins-mosquee" target="_blank" rel="noopener" class="btn" data-i18n="nav.faire-un-don">Faire un don</a>
     <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -684,6 +708,24 @@
         </div>
       </figure>
       <p class="cap-mobile" data-i18n="hero.une-mosquee-achevee-par">Une mosquée achevée par l'ONG El Habib, déjà au service de tout un village</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EN DIRECT DU CHANTIER : invitation à suivre la construction sur /chantier ============
+     Texte fixe dans /js/i18n.js ; dernière étape lue sur /api/chantier (repli : /chantier/donnees.json). -->
+<section class="live" id="chantier-direct" aria-labelledby="live-title">
+  <div class="wrap live-grid">
+    <div data-reveal>
+      <p class="live-kicker"><span class="live-dot" aria-hidden="true"></span><span data-i18n="accueil-chantier.kicker">En direct du chantier</span></p>
+      <h2 id="live-title" data-i18n="accueil-chantier.titre">Le chantier de Dar As Sakina a commencé</h2>
+      <p class="lead" data-i18n="accueil-chantier.texte">Grâce à vous, l'orphelinat sort de terre à Rangpur. Nous publions chaque étape du chantier en photos et en vidéos, envoyées directement du terrain : venez voir, de vos propres yeux, ce que votre don est en train de construire.</p>
+    </div>
+    <div class="live-card" data-reveal style="--d:120ms">
+      <div class="live-meta"><span id="live-step">Étape 1 sur 6</span><span id="live-media">8 photos · 1 vidéo</span></div>
+      <div class="bricks live-steps" id="live-steps" aria-hidden="true"></div>
+      <p class="live-last" id="live-last">Dernière étape publiée : Traçage du terrain et premier coup de pelle</p>
+      <a href="/chantier" class="btn"><span data-i18n="accueil-chantier.bouton">Suivre le chantier</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
@@ -987,6 +1029,7 @@
         <div>
           <h2 data-i18n="pied.association">Association</h2>
           <a href="#projet" data-i18n="projet.le-projet-bangladesh">Le projet Bangladesh</a>
+          <a href="/chantier" data-i18n="pied.suivi-du-chantier">Suivi du chantier</a>
           <a href="#transparence" data-i18n="nav.transparence">Transparence</a>
           <a href="#don" data-i18n="nav.faire-un-don">Faire un don</a>
         </div>
@@ -1324,6 +1367,45 @@
   updateDock();
   syncStats();
   setInterval(() => { if (!document.hidden) syncStats(); }, 5 * 60 * 1000);
+})();
+</script>
+<script>
+/* Bandeau « En direct du chantier » : avancement et dernière étape publiée, dans la langue affichée. */
+(function () {
+  'use strict';
+  const I18N = window.SKH_I18N;
+  const box = document.getElementById('chantier-direct');
+  if (!I18N || !box) return;
+  let data = null;
+  const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
+  const t = (k, v) => I18N.t(k, lang(), v);
+  const tr = (o) => (o ? (lang() === 'en' && o.en ? o.en : (o.fr || '')) : '');
+  const pub = (e) => e.statut !== 'a-venir' || (e.medias || []).length > 0;
+  function render() {
+    if (!data) return;
+    const st = data.etapes;
+    const idx = st.map((e, i) => (pub(e) ? i : -1)).filter((i) => i >= 0);
+    const last = idx.length ? idx[idx.length - 1] : -1;
+    let ph = 0, vi = 0;
+    st.forEach((e) => (e.medias || []).forEach((m) => { if (m.type === 'photo') ph++; else vi++; }));
+    const n = (k1, k2, c) => t(c === 1 ? k1 : k2, { n: c });
+    document.getElementById('live-step').textContent = t('chantier.etape-sur', { n: last + 1, t: st.length });
+    document.getElementById('live-media').textContent = [ph ? n('chantier.photo-1', 'chantier.photos', ph) : '', vi ? n('chantier.video-1', 'chantier.videos', vi) : ''].filter(Boolean).join(' · ');
+    document.getElementById('live-last').textContent = last >= 0 ? t('accueil-chantier.derniere', { x: tr(st[last].titre) }) : '';
+    const steps = document.getElementById('live-steps');
+    steps.textContent = '';
+    st.forEach((e) => {
+      const b = document.createElement('span');
+      b.className = 'brick' + (e.statut === 'terminee' ? ' on' : (e.statut === 'en-cours' ? ' next' : ''));
+      if (e.statut === 'en-cours') b.style.setProperty('--p', '50%');
+      steps.appendChild(b);
+    });
+  }
+  const get = (u) => fetch(u, { headers: { Accept: 'application/json' } }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const ok = (d) => d && Array.isArray(d.etapes) && d.etapes.length;
+  get('/api/chantier').then((d) => (ok(d) ? d : get('/chantier/donnees.json'))).then((d) => { if (ok(d)) { data = d; render(); } });
+  // Le sélecteur FR / EN change l'attribut lang de la page : on suit.
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 </script>
 </body>
