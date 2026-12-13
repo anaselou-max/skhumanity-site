@@ -1,0 +1,190 @@
+{
+  "v": 1,
+  "maj": "2026-12-14T00:00:00.000Z",
+  "etapes": [
+    {
+      "id": "etape-1",
+      "statut": "terminee",
+      "date": "2026-12",
+      "titre": {
+        "fr": "Traçage du terrain et premier coup de pelle",
+        "en": "Marking out the site and breaking ground"
+      },
+      "texte": {
+        "fr": "Le terrain de Dar As Sakina a été préparé, puis tracé à la chaux : au sol, on distingue déjà l'emprise de l'orphelinat. Les enfants, les anciens et les habitants du village se sont rassemblés autour de la pancarte officielle pour le premier coup de pelle, avant de lever les mains ensemble pour une invocation collective.\n\nC'est le début de leur nouvelle maison, et c'est à vous qu'ils le doivent.",
+        "en": "The Dar As Sakina site has been prepared, then marked out in lime: the footprint of the orphanage can already be seen on the ground. The children, the elders and the people of the village gathered around the official banner for the first spade of earth, then raised their hands together in a collective prayer.\n\nThis is the beginning of their new home, and they owe it to you."
+      },
+      "couverture": "e1-07",
+      "medias": [
+        {
+          "id": "e1-video",
+          "type": "video",
+          "src": "/chantier/etape-1/etape-1-video.mp4",
+          "affiche": "/chantier/etape-1/etape-1-affiche.jpg",
+          "l": 1280,
+          "h": 720,
+          "legende": {
+            "fr": "Revivez le lancement du chantier en vidéo.",
+            "en": "Relive the start of construction on video."
+          }
+        },
+        {
+          "id": "e1-01",
+          "type": "photo",
+          "src": "/chantier/etape-1/01-terrain-trace.jpg",
+          "mini": "/chantier/etape-1/01-terrain-trace-800.jpg",
+          "l": 1600,
+          "h": 900,
+          "legende": {
+            "fr": "Le terrain tracé à la chaux : l'emprise de l'orphelinat apparaît au sol.",
+            "en": "The site marked out in lime: the orphanage's footprint appears on the ground."
+          }
+        },
+        {
+          "id": "e1-02",
+          "type": "photo",
+          "src": "/chantier/etape-1/02-premier-coup-de-pelle.jpg",
+          "mini": "/chantier/etape-1/02-premier-coup-de-pelle-800.jpg",
+          "l": 1600,
+          "h": 900,
+          "legende": {
+            "fr": "Le premier coup de pelle, devant la pancarte officielle.",
+            "en": "The first spade of earth, in front of the official banner."
+          }
+        },
+        {
+          "id": "e1-03",
+          "type": "photo",
+          "src": "/chantier/etape-1/03-enfants-le-long-des-murs.jpg",
+          "mini": "/chantier/etape-1/03-enfants-le-long-des-murs-800.jpg",
+          "l": 1600,
+          "h": 1200,
+          "legende": {
+            "fr": "Les enfants alignés le long des futurs murs de leur maison.",
+            "en": "The children lined up along the future walls of their home."
+          }
+        },
+        {
+          "id": "e1-04",
+          "type": "photo",
+          "src": "/chantier/etape-1/04-autour-du-terrain.jpg",
+          "mini": "/chantier/etape-1/04-autour-du-terrain-800.jpg",
+          "l": 1600,
+          "h": 1200,
+          "legende": {
+            "fr": "Tout le village réuni autour du terrain.",
+            "en": "The whole village gathered around the site."
+          }
+        },
+        {
+          "id": "e1-05",
+          "type": "photo",
+          "src": "/chantier/etape-1/05-village-rassemble.jpg",
+          "mini": "/chantier/etape-1/05-village-rassemble-800.jpg",
+          "l": 1600,
+          "h": 1200,
+          "legende": {
+            "fr": "Le rassemblement, filmé par drone pour garder une trace de chaque instant.",
+            "en": "The gathering, filmed by drone to record every moment."
+          }
+        },
+        {
+          "id": "e1-06",
+          "type": "photo",
+          "src": "/chantier/etape-1/06-invocation.jpg",
+          "mini": "/chantier/etape-1/06-invocation-800.jpg",
+          "l": 1600,
+          "h": 1200,
+          "legende": {
+            "fr": "Une invocation collective pour la réussite du projet.",
+            "en": "A collective prayer for the success of the project."
+          }
+        },
+        {
+          "id": "e1-07",
+          "type": "photo",
+          "src": "/chantier/etape-1/07-vue-du-ciel.jpg",
+          "mini": "/chantier/etape-1/07-vue-du-ciel-800.jpg",
+          "l": 1600,
+          "h": 900,
+          "legende": {
+            "fr": "Vue du ciel : les mains levées, à côté du terrain tracé.",
+            "en": "From above: hands raised in prayer, next to the marked-out site."
+          }
+        },
+        {
+          "id": "e1-08",
+          "type": "photo",
+          "src": "/chantier/etape-1/08-joie-des-enfants.jpg",
+          "mini": "/chantier/etape-1/08-joie-des-enfants-800.jpg",
+          "l": 1600,
+          "h": 1200,
+          "legende": {
+            "fr": "La joie des enfants : leur maison commence ici.",
+            "en": "The children's joy: their home begins here."
+          }
+        }
+      ]
+    },
+    {
+      "id": "etape-2",
+      "statut": "a-venir",
+      "date": "",
+      "titre": { "fr": "Fondations", "en": "Foundations" },
+      "texte": {
+        "fr": "Creusement et coulage des fondations de l'orphelinat.",
+        "en": "Digging and pouring the orphanage foundations."
+      },
+      "couverture": "",
+      "medias": []
+    },
+    {
+      "id": "etape-3",
+      "statut": "a-venir",
+      "date": "",
+      "titre": { "fr": "Élévation des murs", "en": "Raising the walls" },
+      "texte": {
+        "fr": "Montée des piliers et des murs en briques.",
+        "en": "The pillars and brick walls go up."
+      },
+      "couverture": "",
+      "medias": []
+    },
+    {
+      "id": "etape-4",
+      "statut": "a-venir",
+      "date": "",
+      "titre": { "fr": "Toiture", "en": "Roof" },
+      "texte": {
+        "fr": "Pose de la toiture : les enfants seront à l'abri.",
+        "en": "The roof goes on: the children will be sheltered."
+      },
+      "couverture": "",
+      "medias": []
+    },
+    {
+      "id": "etape-5",
+      "statut": "a-venir",
+      "date": "",
+      "titre": { "fr": "Finitions et aménagement", "en": "Finishing and fitting out" },
+      "texte": {
+        "fr": "Enduits, peinture, portes et fenêtres, puis aménagement intérieur.",
+        "en": "Plaster, paint, doors and windows, then fitting out the interior."
+      },
+      "couverture": "",
+      "medias": []
+    },
+    {
+      "id": "etape-6",
+      "statut": "a-venir",
+      "date": "",
+      "titre": { "fr": "Inauguration et arrivée des enfants", "en": "Opening day: the children move in" },
+      "texte": {
+        "fr": "Les 60 enfants s'installent dans leur nouvelle maison, inch'Allah.",
+        "en": "The 60 children move into their new home, insha'Allah."
+      },
+      "couverture": "",
+      "medias": []
+    }
+  ]
+}
