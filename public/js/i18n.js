@@ -106,16 +106,16 @@
       en: "Only"
     },
     "cagnotte.a-reunir-pour-lancer": {
-      fr: "à réunir pour lancer le chantier",
-      en: "left to raise before construction can begin"
+      fr: "à réunir pour achever le projet",
+      en: "left to raise to complete the project"
     },
     "cagnotte.personnes-ont-deja-donne": {
       fr: "{d} personnes ont déjà donné. ",
       en: "{d} people have already donated. "
     },
     "cagnotte.si-personnes-de-plus": {
-      fr: "Si {n} personnes de plus offrent 5 € chacune, la cagnotte est bouclée et le chantier démarre. Inch'Allah, soyez l'une d'elles.",
-      en: "If {n} more people give €5 each, the campaign will be fully funded and construction can begin. Be one of them, insha’Allah."
+      fr: "L'orphelinat et sa madrassa de hifz du Coran sont financés, alhamdulillah. Il reste les kits d'hygiène des orphelins, puis la mosquée et son puits : si {n} personnes de plus offrent 5 € chacune, tout sera financé. Inch'Allah, soyez l'une d'elles.",
+      en: "The orphanage and its Quran memorisation madrasa are fully funded, alhamdulillah. Next come the orphans' hygiene kits, then the mosque and its well: if {n} more people give €5 each, everything will be funded. Be one of them, insha’Allah."
     },
     "cagnotte.votre-brique": {
       fr: "Votre brique",
