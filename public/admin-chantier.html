@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Suivi du chantier · Administration · SK Humanity</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  /* Même univers que /admin (cagnotte) : simple, lisible, pensé pour le téléphone */
+  :root{
+    --foret:#0F3B2E; --vert:#2C7A5B; --vert-fonce:#22634A; --calcaire:#F5F6F1; --blanc:#fff;
+    --encre:#14241D; --encre-doux:#4A5A52; --brume:#DDE5DE; --brume-2:#EEF2EE; --or:#B98A3E;
+    --erreur:#A3321F; --erreur-bg:#F8E6E2; --ok:#1F6B47; --ok-bg:#E3F1E8; --info-bg:#FFF4D6; --info:#6B4E00;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0; background:var(--calcaire); color:var(--encre); font:400 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding-bottom:calc(96px + env(safe-area-inset-bottom));}
+  main{max-width:720px; margin:0 auto; padding:24px 16px 48px;}
+  a{color:var(--vert); font-weight:600;}
+  h1{margin:0 0 4px; font:600 1.5rem/1.2 Georgia, serif; color:var(--foret);}
+  h2{margin:0; font:600 1.1rem/1.3 Georgia, serif; color:var(--foret);}
+  .top{display:flex; flex-wrap:wrap; gap:4px 16px; margin:0 0 20px; font-size:.92rem;}
+  .card{background:var(--blanc); border:1px solid var(--brume); border-radius:16px; padding:16px;}
+  .stack{display:grid; gap:16px;}
+  .muted{color:var(--encre-doux); font-size:.9rem;}
+  label{display:grid; gap:6px; font-weight:600; font-size:.92rem;}
+  label small{font-weight:400; color:var(--encre-doux);}
+  input[type=text], input[type=password], input[type=url], input[type=date], textarea{
+    width:100%; min-height:48px; padding:10px 12px; border:1.5px solid var(--brume); border-radius:12px;
+    background:#fff; font:inherit; color:var(--encre);
+  }
+  textarea{min-height:110px; resize:vertical; line-height:1.5;}
+  input:focus-visible, textarea:focus-visible, button:focus-visible, summary:focus-visible, .filebtn:focus-within{outline:3px solid var(--or); outline-offset:2px;}
+  .row2{display:grid; gap:12px;}
+  @media (min-width:600px){ .row2{grid-template-columns:1fr 1fr;} }
+  button, .filebtn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 18px;
+    border:0; border-radius:999px; background:var(--vert); color:#fff; font:600 1rem/1 inherit; font-family:inherit; cursor:pointer; text-decoration:none;
+  }
+  button:hover, .filebtn:hover{background:var(--vert-fonce);}
+  button:disabled{opacity:.55; cursor:not-allowed;}
+  .ghost{background:transparent; color:var(--foret); box-shadow:inset 0 0 0 1.5px var(--brume);}
+  .ghost:hover{background:var(--brume-2);}
+  .danger{background:transparent; color:var(--erreur); box-shadow:inset 0 0 0 1.5px #EBC9C1;}
+  .danger:hover{background:var(--erreur-bg);}
+  .small{min-height:40px; padding:0 14px; font-size:.9rem;}
+  .icon{width:40px; min-height:40px; padding:0; border-radius:10px; background:var(--brume-2); color:var(--foret); font-size:1.05rem;}
+  .icon:hover{background:var(--brume);}
+  .icon.on{background:var(--or); color:#fff;}
+  .filebtn input{position:absolute; width:1px; height:1px; opacity:0;}
+  .filebtn{position:relative;}
+  .msg{margin:0; padding:12px 14px; border-radius:12px; font-size:.92rem;}
+  .msg[hidden]{display:none;}
+  .msg.ok{background:var(--ok-bg); color:var(--ok);}
+  .msg.err{background:var(--erreur-bg); color:var(--erreur);}
+  .msg.info{background:var(--info-bg); color:var(--info);}
+  details.help summary{cursor:pointer; font-weight:600; color:var(--foret); min-height:44px; display:flex; align-items:center;}
+  details.help ol{margin:8px 0 0; padding-left:20px; display:grid; gap:6px; font-size:.92rem; color:var(--encre-doux);}
+  .toolbar{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+  .toolbar .muted{flex:1 1 100%;}
+
+  /* Étapes */
+  .stage{background:#fff; border:1px solid var(--brume); border-radius:16px; overflow:hidden;}
+  .stage > summary{list-style:none; display:grid; grid-template-columns:40px minmax(0, 1fr) auto; gap:12px; align-items:center; padding:14px 16px; cursor:pointer;}
+  .stage > summary::-webkit-details-marker{display:none;}
+  .stage[open] > summary{border-bottom:1px solid var(--brume);}
+  .s-num{width:40px; height:40px; display:grid; place-items:center; border-radius:50%; background:var(--brume-2); font:600 1rem/1 Georgia, serif; color:var(--foret);}
+  .s-main{min-width:0;}
+  .s-title{display:block; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .s-sub{display:block; font-weight:400; font-size:.85rem; color:var(--encre-doux);}
+  .pill{display:inline-flex; align-items:center; min-height:26px; padding:0 10px; border-radius:999px; font-size:.8rem; font-weight:600; white-space:nowrap;}
+  .pill.terminee{background:var(--ok-bg); color:var(--ok);}
+  .pill.en-cours{background:var(--info-bg); color:var(--info);}
+  .pill.a-venir{background:var(--brume-2); color:var(--encre-doux);}
+  .s-body{display:grid; gap:16px; padding:16px;}
+  .seg{display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; padding:4px; border-radius:12px; background:var(--brume-2);}
+  .seg label{position:relative; display:grid; place-items:center; min-height:44px; border-radius:9px; font-size:.9rem; cursor:pointer; text-align:center;}
+  .seg input{position:absolute; opacity:0;}
+  .seg label:has(input:checked){background:var(--foret); color:#fff;}
+  .seg label:has(input:focus-visible){outline:3px solid var(--or);}
+  .check{display:flex; gap:10px; align-items:center; font-weight:400;}
+  .check input{width:20px; height:20px;}
+  fieldset{margin:0; padding:0; border:0; display:grid; gap:8px;}
+  legend{padding:0; font-weight:600; font-size:.92rem;}
+
+  /* Médias */
+  .medias{display:grid; gap:10px;}
+  .media{display:grid; grid-template-columns:96px minmax(0, 1fr); gap:12px; padding:10px; border:1px solid var(--brume); border-radius:12px; background:var(--calcaire);}
+  .media .th{position:relative; width:96px; height:72px; border-radius:8px; overflow:hidden; background:#ddd;}
+  .media .th img{width:100%; height:100%; object-fit:cover; display:block;}
+  .media .tag{position:absolute; left:4px; top:4px; padding:2px 6px; border-radius:6px; background:rgba(15,59,46,.85); color:#fff; font-size:.7rem; font-weight:600;}
+  .media .tag.cover{background:var(--or);}
+  .media .cap{font-size:.88rem; color:var(--encre-doux); overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;}
+  .media .actions{grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:6px;}
+  .media .edit{grid-column:1 / -1; display:grid; gap:8px;}
+  .media .edit[hidden]{display:none;}
+  .adders{display:grid; gap:8px;}
+  @media (min-width:600px){ .adders{grid-template-columns:1fr 1fr;} }
+  .yt-form{display:grid; gap:8px; padding:12px; border:1px dashed var(--brume); border-radius:12px;}
+  .yt-form[hidden]{display:none;}
+  .progress{display:grid; gap:4px; font-size:.88rem; color:var(--encre-doux);}
+  .stage-actions{display:flex; flex-wrap:wrap; gap:8px; padding-top:12px; border-top:1px solid var(--brume);}
+
+  /* Barre de publication */
+  .publish{position:fixed; left:0; right:0; bottom:0; z-index:20; background:rgba(255,255,255,.97); border-top:1px solid var(--brume); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); box-shadow:0 -8px 24px -16px rgba(0,0,0,.2);}
+  .publish-inner{max-width:720px; margin:0 auto; display:flex; align-items:center; gap:12px;}
+  .publish-inner p{flex:1; margin:0; font-size:.88rem; color:var(--encre-doux);}
+  .publish-inner p.dirty{color:var(--info); font-weight:600;}
+  [hidden]{display:none !important;}
+</style>
+</head>
+<body>
+<main>
+  <h1>Suivi du chantier</h1>
+  <p class="top"><a href="/chantier" target="_blank" rel="noopener">Voir la page publique ↗</a><a href="/admin">Mise à jour de la cagnotte →</a></p>
+
+  <!-- CONNEXION -->
+  <section class="card stack" id="login">
+    <p class="muted">Espace réservé à l'association. Utilisez le même code d'accès que pour la mise à jour de la cagnotte.</p>
+    <form id="login-form" class="stack" novalidate>
+      <label>Code d'accès
+        <input type="password" id="token" autocomplete="current-password" required>
+      </label>
+      <button type="submit" id="login-btn">Se connecter</button>
+      <p class="msg" id="login-msg" role="status" hidden></p>
+    </form>
+  </section>
+
+  <!-- ÉDITEUR -->
+  <div class="stack" id="editor" hidden>
+    <details class="help card">
+      <summary>Mode d'emploi (1 minute)</summary>
+      <ol>
+        <li>Ouvrez l'étape concernée, ou appuyez sur « Ajouter une étape ».</li>
+        <li><b>Photos</b> : « Ajouter des photos » ouvre la galerie de votre téléphone. Elles sont réduites automatiquement avant l'envoi (rapide, même en 4G). Vérifiez que la pancarte est visible : c'est votre repère de transparence.</li>
+        <li><b>Vidéos</b> : publiez la vidéo sur YouTube (en « Non répertoriée » si vous préférez), copiez son lien, puis « Ajouter une vidéo YouTube ». Elle sera lue sur le site sans frais, même avec des millions de vues.</li>
+        <li>La photo marquée ★ est la photo de couverture : elle s'affiche en grand. Les flèches ↑ ↓ changent l'ordre.</li>
+        <li>Changez le statut de l'étape (À venir, En cours, Terminée) : le dessin de l'orphelinat se met à jour tout seul sur le site.</li>
+        <li>Appuyez sur <b>Publier</b> en bas de l'écran. Les visiteurs voient la mise à jour en 1 minute maximum. Une erreur ? « Annuler la dernière publication ».</li>
+      </ol>
+    </details>
+
+    <p class="msg info" id="seed-note" hidden>Vous voyez la version de départ intégrée au site. Votre première publication l'enregistrera dans la base ; ensuite, tout se gère ici.</p>
+
+    <div class="toolbar">
+      <p class="muted" id="storage">Stockage…</p>
+      <button type="button" class="ghost small" id="add-stage">＋ Ajouter une étape</button>
+      <button type="button" class="ghost small" id="undo">↶ Annuler la dernière publication</button>
+    </div>
+
+    <div class="stack" id="stages"></div>
+  </div>
+</main>
+
+<div class="publish" id="publish-bar" hidden>
+  <div class="publish-inner">
+    <p id="pub-status" role="status">Tout est publié.</p>
+    <button type="button" id="publish">Publier</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const API = '/api/chantier-admin';
+  const STATUTS = [['a-venir', 'À venir'], ['en-cours', 'En cours'], ['terminee', 'Terminée']];
+  const LABEL = { 'a-venir': 'À venir', 'en-cours': 'En cours', terminee: 'Terminée' };
+
+  let token = '';
+  let data = null;          // journal en cours de modification
+  let base = '';            // version publiée sur laquelle on travaille (anti-écrasement)
+  let dirty = false;
+  let busy = false;
+  const openIds = new Set();
+
+  // ---------- outils ----------
+  function el(tag, attrs, kids) {
+    const n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach((k) => {
+      const v = attrs[k];
+      if (v == null || v === false) return;
+      if (k === 'text') n.textContent = v;
+      else if (k === 'class') n.className = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+      else if (k === 'value') n.value = v;
+      else if (k === 'checked') n.checked = v;
+      else n.setAttribute(k, v === true ? '' : v);
+    });
+    (kids || []).forEach((c) => { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  const uid = (p) => p + '-' + Math.random().toString(36).slice(2, 8);
+  const mo = (b) => (b / 1048576).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' Mo';
+
+  function showMsg(node, text, kind) { node.textContent = text; node.className = 'msg ' + kind; node.hidden = false; }
+
+  function setDirty(v) {
+    dirty = v;
+    const s = $('pub-status');
+    s.textContent = v ? 'Modifications non publiées.' : 'Tout est publié.';
+    s.className = v ? 'dirty' : '';
+    $('publish').disabled = !v || busy;
+  }
+  window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  async function call(body) {
+    const res = await fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+      body: JSON.stringify(body),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) { const e = new Error(out.error || ('Erreur ' + res.status)); e.status = res.status; throw e; }
+    return out;
+  }
+
+  function showStorage(st) {
+    if (!st) return;
+    $('storage').textContent = 'Photos envoyées depuis cette page : ' + st.photos + ' (' + mo(st.octets) + ' sur environ 250 Mo gratuits) · ' + st.versions + ' version(s) précédente(s) conservée(s).';
+    $('undo').disabled = !st.versions;
+  }
+
+  // ---------- chargement ----------
+  async function loadData() {
+    const res = await fetch('/api/chantier?t=' + Date.now(), { headers: { Accept: 'application/json' } });
+    if (res.ok) { data = await res.json(); base = data.maj || ''; $('seed-note').hidden = true; return; }
+    const seed = await fetch('/chantier/donnees.json?t=' + Date.now()).then((r) => r.json());
+    data = seed; base = ''; $('seed-note').hidden = false;
+  }
+
+  // ---------- connexion ----------
+  try { $('token').value = sessionStorage.getItem('skh-admin') || ''; } catch (e) {}
+  $('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    token = $('token').value.trim();
+    if (!token) return showMsg($('login-msg'), 'Entrez le code d’accès.', 'err');
+    $('login-btn').disabled = true;
+    try {
+      const out = await call({ action: 'check' });
+      try { sessionStorage.setItem('skh-admin', token); } catch (err) {}
+      await loadData();
+      showStorage(out.stockage);
+      $('login').hidden = true;
+      $('editor').hidden = false;
+      $('publish-bar').hidden = false;
+      if (data.etapes.length) { const cur = data.etapes.slice().reverse().find((s) => s.statut !== 'a-venir'); openIds.add((cur || data.etapes[0]).id); }
+      render();
+      setDirty(false);
+    } catch (err) {
+      showMsg($('login-msg'), err.message === 'Failed to fetch' ? 'Connexion impossible. Vérifiez votre réseau.' : err.message, 'err');
+    } finally { $('login-btn').disabled = false; }
+  });
+
+  // ---------- rendu ----------
+  function render() {
+    const box = $('stages');
+    box.textContent = '';
+    data.etapes.forEach((s, i) => box.appendChild(stageCard(s, i)));
+  }
+
+  function summaryLine(s) {
+    const ph = (s.medias || []).filter((m) => m.type === 'photo').length;
+    const vi = (s.medias || []).filter((m) => m.type !== 'photo').length;
+    return ph + ' photo' + (ph > 1 ? 's' : '') + ' · ' + vi + ' vidéo' + (vi > 1 ? 's' : '');
+  }
+
+  function stageCard(s, i) {
+    const det = el('details', { class: 'stage', open: openIds.has(s.id) });
+    det.addEventListener('toggle', () => { if (det.open) openIds.add(s.id); else openIds.delete(s.id); });
+    const titleSpan = el('span', { class: 's-title', text: s.titre.fr || 'Sans titre' });
+    const sub = el('span', { class: 's-sub', text: summaryLine(s) });
+    const pill = el('span', { class: 'pill ' + s.statut, text: LABEL[s.statut] });
+    det.appendChild(el('summary', {}, [el('span', { class: 's-num', text: String(i + 1) }), el('span', { class: 's-main' }, [titleSpan, sub]), pill]));
+
+    const body = el('div', { class: 's-body' });
+    const field = (label, hint, input) => el('label', {}, [label, hint ? el('small', { text: hint }) : null, input]);
+    const text = (obj, key, max, onChange) => el('input', { type: 'text', maxlength: max, value: obj[key] || '', oninput: (e) => { obj[key] = e.target.value; setDirty(true); if (onChange) onChange(); } });
+    const area = (obj, key) => el('textarea', { maxlength: 4000, value: obj[key] || '', oninput: (e) => { obj[key] = e.target.value; setDirty(true); } });
+
+    body.appendChild(el('div', { class: 'row2' }, [
+      field('Titre (français)', 'Obligatoire', text(s.titre, 'fr', 140, () => { titleSpan.textContent = s.titre.fr || 'Sans titre'; })),
+      field('Titre (anglais)', 'Facultatif : vide = titre français', text(s.titre, 'en', 140)),
+    ]));
+
+    // Statut
+    const seg = el('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'Statut de l’étape' });
+    STATUTS.forEach(([v, l]) => seg.appendChild(el('label', {}, [
+      el('input', { type: 'radio', name: 'st-' + s.id, value: v, checked: s.statut === v, onchange: () => { s.statut = v; pill.className = 'pill ' + v; pill.textContent = LABEL[v]; setDirty(true); } }),
+      el('span', { text: l }),
+    ])));
+    body.appendChild(el('fieldset', {}, [el('legend', { text: 'Statut' }), seg]));
+
+    // Date
+    const monthOnly = s.date && s.date.length === 7;
+    const dateIn = el('input', { type: 'date', value: s.date ? (monthOnly ? s.date + '-01' : s.date) : '' });
+    const monthCb = el('input', { type: 'checkbox', checked: !!monthOnly });
+    const syncDate = () => { s.date = dateIn.value ? (monthCb.checked ? dateIn.value.slice(0, 7) : dateIn.value) : ''; setDirty(true); };
+    dateIn.addEventListener('change', syncDate);
+    monthCb.addEventListener('change', syncDate);
+    body.appendChild(el('div', { class: 'row2' }, [
+      field('Date de l’étape', 'Facultatif', dateIn),
+      el('label', { class: 'check', style: 'align-self:end; min-height:48px' }, [monthCb, 'Afficher seulement le mois (ex. : décembre 2026)']),
+    ]));
+
+    body.appendChild(field('Texte (français)', 'Ce qui a été fait, en quelques phrases chaleureuses. Une ligne vide = nouveau paragraphe.', area(s.texte, 'fr')));
+    body.appendChild(field('Texte (anglais)', 'Facultatif : vide = texte français', area(s.texte, 'en')));
+
+    // Médias
+    body.appendChild(el('h2', { text: 'Photos et vidéos' }));
+    const list = el('div', { class: 'medias' });
+    const drawMedias = () => {
+      list.textContent = '';
+      if (!s.medias.length) list.appendChild(el('p', { class: 'muted', text: 'Aucune photo ni vidéo pour cette étape.' }));
+      s.medias.forEach((m, j) => list.appendChild(mediaRow(s, m, j, drawMedias, sub)));
+      sub.textContent = summaryLine(s);
+    };
+    drawMedias();
+    body.appendChild(list);
+
+    const progress = el('div', { class: 'progress', 'aria-live': 'polite' });
+    const fileIn = el('input', { type: 'file', accept: 'image/*', multiple: true });
+    fileIn.addEventListener('change', () => { const files = [...fileIn.files]; fileIn.value = ''; addPhotos(s, files, progress, drawMedias); });
+    const ytForm = ytBox(s, drawMedias);
+    body.appendChild(el('div', { class: 'adders' }, [
+      el('label', { class: 'filebtn' }, ['＋ Ajouter des photos', fileIn]),
+      el('button', { type: 'button', class: 'ghost', onclick: () => { ytForm.hidden = !ytForm.hidden; if (!ytForm.hidden) ytForm.querySelector('input').focus(); } }, ['＋ Ajouter une vidéo YouTube']),
+    ]));
+    body.appendChild(progress);
+    body.appendChild(ytForm);
+
+    // Actions de l'étape
+    body.appendChild(el('div', { class: 'stage-actions' }, [
+      el('button', { type: 'button', class: 'ghost small', disabled: i === 0, onclick: () => moveStage(i, -1) }, ['↑ Monter']),
+      el('button', { type: 'button', class: 'ghost small', disabled: i === data.etapes.length - 1, onclick: () => moveStage(i, 1) }, ['↓ Descendre']),
+      el('button', { type: 'button', class: 'danger small', onclick: () => removeStage(i) }, ['Supprimer l’étape']),
+    ]));
+    det.appendChild(body);
+    return det;
+  }
+
+  function thumbOf(m) {
+    if (m.type === 'photo') return m.mini;
+    if (m.type === 'video') return m.affiche || '';
+    return 'https://i.ytimg.com/vi/' + m.yt + '/mqdefault.jpg';
+  }
+
+  function mediaRow(s, m, j, redraw, sub) {
+    const isCover = m.type === 'photo' && s.couverture === m.id;
+    const th = el('div', { class: 'th' }, [
+      thumbOf(m) ? el('img', { src: thumbOf(m), alt: '', loading: 'lazy' }) : null,
+      isCover ? el('span', { class: 'tag cover', text: '★ Couverture' }) : (m.type !== 'photo' ? el('span', { class: 'tag', text: m.type === 'youtube' ? 'YouTube' : 'Vidéo' }) : null),
+    ]);
+    const edit = el('div', { class: 'edit', hidden: true }, [
+      el('label', {}, ['Légende (français)', el('input', { type: 'text', maxlength: 300, value: m.legende.fr || '', oninput: (e) => { m.legende.fr = e.target.value; cap.textContent = m.legende.fr || 'Sans légende'; setDirty(true); } })]),
+      el('label', {}, ['Légende (anglais)', el('small', { text: 'Facultatif' }), el('input', { type: 'text', maxlength: 300, value: m.legende.en || '', oninput: (e) => { m.legende.en = e.target.value; setDirty(true); } })]),
+    ]);
+    const cap = el('div', { class: 'cap', text: m.legende.fr || 'Sans légende' });
+    const move = (d) => { const k = j + d; if (k < 0 || k >= s.medias.length) return; s.medias.splice(k, 0, s.medias.splice(j, 1)[0]); setDirty(true); redraw(); };
+    const actions = el('div', { class: 'actions' }, [
+      m.type === 'photo' ? el('button', { type: 'button', class: 'icon' + (isCover ? ' on' : ''), title: 'Photo de couverture', 'aria-label': 'Choisir comme photo de couverture', 'aria-pressed': String(isCover), onclick: () => { s.couverture = isCover ? '' : m.id; setDirty(true); redraw(); } }, ['★']) : null,
+      el('button', { type: 'button', class: 'icon', title: 'Monter', 'aria-label': 'Monter', disabled: j === 0, onclick: () => move(-1) }, ['↑']),
+      el('button', { type: 'button', class: 'icon', title: 'Descendre', 'aria-label': 'Descendre', disabled: j === s.medias.length - 1, onclick: () => move(1) }, ['↓']),
+      el('button', { type: 'button', class: 'icon', title: 'Modifier la légende', 'aria-label': 'Modifier la légende', onclick: () => { edit.hidden = !edit.hidden; } }, ['✎']),
+      el('button', { type: 'button', class: 'icon', title: 'Supprimer', 'aria-label': 'Supprimer ce média', style: 'color:var(--erreur)', onclick: () => {
+        if (!confirm('Retirer ce média de l’étape ? (Il disparaîtra du site à la prochaine publication.)')) return;
+        s.medias.splice(j, 1);
+        if (s.couverture === m.id) s.couverture = '';
+        setDirty(true); redraw();
+      } }, ['🗑']),
+    ]);
+    return el('div', { class: 'media' }, [th, cap, actions, edit]);
+  }
+
+  // ---------- YouTube ----------
+  function ytId(url) {
+    const u = String(url || '').trim();
+    const m = u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/) || u.match(/^([A-Za-z0-9_-]{11})$/);
+    return m ? m[1] : '';
+  }
+  function ytBox(s, redraw) {
+    const url = el('input', { type: 'url', placeholder: 'https://youtu.be/…', inputmode: 'url' });
+    const fr = el('input', { type: 'text', maxlength: 300, placeholder: 'Ex. : Les fondations sont coulées' });
+    const en = el('input', { type: 'text', maxlength: 300 });
+    const msg = el('p', { class: 'msg', hidden: true });
+    const box = el('div', { class: 'yt-form', hidden: true }, [
+      el('label', {}, ['Lien de la vidéo YouTube', url]),
+      el('label', {}, ['Légende (français)', fr]),
+      el('label', {}, ['Légende (anglais)', el('small', { text: 'Facultatif' }), en]),
+      msg,
+      el('button', { type: 'button', onclick: () => {
+        const id = ytId(url.value);
+        if (!id) return showMsg(msg, 'Lien YouTube non reconnu. Copiez le lien depuis le bouton « Partager » de YouTube.', 'err');
+        s.medias.unshift({ id: uid('yt'), type: 'youtube', yt: id, legende: { fr: fr.value.trim(), en: en.value.trim() } });
+        url.value = fr.value = en.value = ''; msg.hidden = true; box.hidden = true;
+        setDirty(true); redraw();
+      } }, ['Ajouter la vidéo']),
+    ]);
+    return box;
+  }
+
+  // ---------- Photos : compression dans le navigateur puis envoi ----------
+  async function bitmap(file) {
+    if ('createImageBitmap' in window) {
+      try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { /* repli ci-dessous */ }
+    }
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(file);
+      const im = new Image();
+      im.onload = () => res(im);
+      im.onerror = () => rej(new Error('Format non pris en charge (utilisez JPEG ou PNG).'));
+      im.src = url;
+    });
+  }
+  function jpeg(src, maxSide, q) {
+    const w0 = src.width, h0 = src.height;
+    const k = Math.min(1, maxSide / Math.max(w0, h0));
+    const w = Math.round(w0 * k), h = Math.round(h0 * k);
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(src, 0, 0, w, h);
+    return new Promise((res, rej) => c.toBlob((b) => (b ? res({ blob: b, w, h }) : rej(new Error('Compression impossible.'))), 'image/jpeg', q));
+  }
+  const b64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
+
+  async function addPhotos(s, files, progress, redraw) {
+    if (!files.length) return;
+    busy = true; setDirty(dirty);
+    progress.textContent = '';
+    let ok = 0;
+    for (let i = 0; i < files.length; i++) {
+      const line = el('span', { text: 'Photo ' + (i + 1) + '/' + files.length + ' : préparation…' });
+      progress.appendChild(line);
+      try {
+        const bm = await bitmap(files[i]);
+        let full = await jpeg(bm, 1600, 0.82);
+        if (full.blob.size > 1400 * 1024) full = await jpeg(bm, 1600, 0.7);
+        const mini = await jpeg(bm, 800, 0.78);
+        if (bm.close) bm.close();
+        line.textContent = 'Photo ' + (i + 1) + '/' + files.length + ' : envoi (' + Math.round(full.blob.size / 1024) + ' Ko)…';
+        const out = await call({ action: 'upload', full: await b64(full.blob), mini: await b64(mini.blob) });
+        const media = Object.assign(out.media, { l: full.w, h: full.h, legende: { fr: '', en: '' } });
+        s.medias.push(media);
+        if (!s.couverture) s.couverture = media.id;
+        ok++;
+        line.textContent = 'Photo ' + (i + 1) + '/' + files.length + ' : ajoutée ✓';
+        setDirty(true); redraw();
+      } catch (err) {
+        line.textContent = 'Photo ' + (i + 1) + '/' + files.length + ' : ' + (err.message || 'échec de l’envoi');
+        line.style.color = 'var(--erreur)';
+      }
+    }
+    busy = false; setDirty(dirty);
+    progress.appendChild(el('strong', { text: ok + ' photo(s) ajoutée(s). Pensez à publier.' }));
+  }
+
+  // ---------- Étapes ----------
+  function moveStage(i, d) {
+    const k = i + d;
+    if (k < 0 || k >= data.etapes.length) return;
+    data.etapes.splice(k, 0, data.etapes.splice(i, 1)[0]);
+    setDirty(true); render();
+  }
+  function removeStage(i) {
+    const s = data.etapes[i];
+    if (data.etapes.length <= 1) return alert('Le journal doit garder au moins une étape.');
+    const n = (s.medias || []).length;
+    if (!confirm('Supprimer l’étape « ' + (s.titre.fr || 'Sans titre') + ' »' + (n ? ' et ses ' + n + ' média(s)' : '') + ' ?')) return;
+    data.etapes.splice(i, 1);
+    setDirty(true); render();
+  }
+  $('add-stage').addEventListener('click', () => {
+    const s = { id: uid('etape'), statut: 'a-venir', date: '', titre: { fr: 'Nouvelle étape', en: '' }, texte: { fr: '', en: '' }, couverture: '', medias: [] };
+    data.etapes.push(s);
+    openIds.add(s.id);
+    setDirty(true); render();
+    const cards = $('stages').children;
+    cards[cards.length - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // ---------- Publication ----------
+  const status = (t, kind) => { const s = $('pub-status'); s.textContent = t; s.className = kind || ''; };
+  $('publish').addEventListener('click', async () => {
+    if (!dirty || busy) return;
+    busy = true; $('publish').disabled = true;
+    status('Publication…');
+    try {
+      const out = await call({ action: 'save', data: data, base: base });
+      data = out.data; base = out.maj;
+      $('seed-note').hidden = true;
+      showStorage(out.stockage);
+      render();
+      busy = false;
+      setDirty(false);
+      status('Publié ✓ Visible sur le site d’ici 1 minute.');
+    } catch (err) {
+      busy = false;
+      setDirty(true);
+      status(err.message, 'dirty');
+      alert(err.message);
+    }
+  });
+
+  $('undo').addEventListener('click', async () => {
+    if (!confirm('Revenir à la version publiée précédente ? Les modifications non publiées seront perdues.')) return;
+    try {
+      const out = await call({ action: 'undo' });
+      data = out.data; base = out.maj;
+      showStorage(out.stockage);
+      render(); setDirty(false);
+      status('Version précédente restaurée ✓');
+    } catch (err) { alert(err.message); }
+  });
+})();
+</script>
+</body>
+</html>
