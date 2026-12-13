@@ -578,8 +578,8 @@
       en: "Construction of Dar As Sakina has begun"
     },
     "accueil-chantier.texte": {
-      fr: "Grâce à vous, l'orphelinat sort de terre à Rangpur. Nous publions chaque étape du chantier en photos et en vidéos, envoyées directement du terrain : venez voir, de vos propres yeux, ce que votre don est en train de construire.",
-      en: "Thanks to you, the orphanage is rising from the ground in Rangpur. We publish every stage of the construction in photos and videos, sent straight from the site: come and see, with your own eyes, what your donation is building."
+      fr: "Par la grâce d'Allah, l'orphelinat commence à sortir de terre à Rangpur. Nous partageons chaque étape du chantier en photos et en vidéos, envoyées directement du terrain, pour que chacun puisse suivre avec nous la naissance de cette maison.",
+      en: "By the grace of Allah, the orphanage is beginning to rise in Rangpur. We share every stage of the construction in photos and videos, sent straight from the site, so that everyone can follow with us as this home comes to life."
     },
     "accueil-chantier.bouton": {
       fr: "Suivre le chantier",
@@ -596,8 +596,8 @@
       en: "Dar As Sakina construction updates · Suleyman & Kabir Humanity"
     },
     "chantier.meta.desc": {
-      fr: "Photos et vidéos de chaque étape de la construction de l'orphelinat Dar As Sakina à Rangpur, au Bangladesh, financé par vos dons.",
-      en: "Photos and videos of every stage in the construction of the Dar As Sakina orphanage in Rangpur, Bangladesh, funded by your donations."
+      fr: "Photos et vidéos de chaque étape de la construction de l'orphelinat Dar As Sakina à Rangpur, au Bangladesh, financé par les dons de chacun.",
+      en: "Photos and videos of every stage in the construction of the Dar As Sakina orphanage in Rangpur, Bangladesh, funded by the donations of many."
     },
     "chantier.meta.og": {
       fr: "Dar As Sakina : suivez le chantier, étape par étape",
@@ -612,8 +612,8 @@
       en: "Dar As Sakina, <span class=\"soft\">brick by brick</span>"
     },
     "chantier.lead": {
-      fr: "Vous avez financé cet orphelinat : ici, vous le voyez sortir de terre. Chaque étape est publiée avec ses photos et ses vidéos, envoyées directement du terrain, jusqu'au jour où les 60 enfants pousseront la porte de leur nouvelle maison.",
-      en: "You funded this orphanage: here, you can watch it rise. Every stage is published with its photos and videos, sent straight from the site, until the day the 60 children open the door to their new home."
+      fr: "Par la grâce d'Allah, puis par la générosité de chacun, l'orphelinat Dar As Sakina prend forme. Nous partageons ici chaque étape, en photos et en vidéos venues du terrain, jusqu'au jour où les 60 enfants pousseront la porte de leur nouvelle maison, inch'Allah.",
+      en: "By the grace of Allah, and through the generosity of many, the Dar As Sakina orphanage is taking shape. We share every stage here, in photos and videos from the site, until the day the 60 children open the door to their new home, insha'Allah."
     },
     "chantier.voir-derniere": {
       fr: "Voir la dernière étape",
@@ -684,8 +684,8 @@
       en: "How far along is the construction?"
     },
     "chantier.avancement.texte": {
-      fr: "Le dessin de l'orphelinat se complète à chaque étape franchie. En pointillés : ce qu'il reste à construire, avec votre aide.",
-      en: "The drawing of the orphanage fills in with every stage completed. Dotted lines show what is still to be built, with your help."
+      fr: "Le dessin de l'orphelinat se complète à chaque étape franchie. En pointillés : ce qu'il reste à construire, inch'Allah.",
+      en: "The drawing of the orphanage fills in with every stage completed. Dotted lines show what is still to be built, insha'Allah."
     },
     "chantier.aria-dessin": {
       fr: "Dessin de l'orphelinat : {p} étape(s) terminée(s) sur {t}.",
@@ -700,8 +700,8 @@
       en: "This banner stays with you until opening day"
     },
     "chantier.pancarte.texte": {
-      fr: "Elle apparaît sur les photos et les vidéos de chaque étape, du premier coup de pelle jusqu'à l'arrivée des enfants. Quand vous la voyez, vous savez que l'image vient bien du chantier Dar As Sakina, celui que vos dons construisent.",
-      en: "It appears in the photos and videos of every stage, from the first spade of earth to the day the children arrive. When you see it, you know the picture really comes from the Dar As Sakina site — the one your donations are building."
+      fr: "Elle apparaît sur les photos et les vidéos de chaque étape, du premier coup de pelle jusqu'à l'arrivée des enfants. Quand vous la voyez, vous savez que l'image vient bien du chantier Dar As Sakina.",
+      en: "It appears in the photos and videos of every stage, from the first spade of earth to the day the children arrive. When you see it, you know the picture really comes from the Dar As Sakina site."
     },
     "chantier.pancarte.p1-titre": {
       fr: "La même pancarte, à chaque étape",
@@ -784,8 +784,8 @@
       en: "Share this stage"
     },
     "chantier.share-msg": {
-      fr: "Dar As Sakina, {x} : regardez les photos du chantier de l'orphelinat que nos dons construisent au Bangladesh. {url}",
-      en: "Dar As Sakina, {x}: see the photos from the orphanage our donations are building in Bangladesh. {url}"
+      fr: "Dar As Sakina, {x} : suivez la construction d'un orphelinat pour 60 enfants au Bangladesh. {url}",
+      en: "Dar As Sakina, {x}: follow the construction of an orphanage for 60 children in Bangladesh. {url}"
     },
     "chantier.a-venir.kicker": {
       fr: "La suite",
@@ -800,12 +800,12 @@
       en: "They will be published here, with their photos and videos, as construction progresses."
     },
     "chantier.cta.titre": {
-      fr: "Le chantier avance grâce à vous",
-      en: "The construction moves forward thanks to you"
+      fr: "Que chaque brique soit une sadaqa jariya",
+      en: "May every brick be a lasting charity"
     },
     "chantier.cta.texte": {
-      fr: "La phase 1 est financée. Votre don finance maintenant la suite du projet : les kits d'hygiène des 60 enfants, puis la mosquée et le puits du village.",
-      en: "Phase 1 is funded. Your donation now funds the rest of the project: hygiene kits for the 60 children, then the village mosque and well."
+      fr: "La phase 1 est financée, alhamdulillah. Chacun, selon ses moyens, peut maintenant prendre part à la suite : les kits d'hygiène des 60 enfants, puis la mosquée et le puits du village.",
+      en: "Phase 1 is funded, alhamdulillah. Everyone, according to their means, can now take part in what comes next: hygiene kits for the 60 children, then the village mosque and well."
     },
     "chantier.cta.projet": {
       fr: "Découvrir tout le projet",
