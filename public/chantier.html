@@ -234,7 +234,7 @@
   /* En cours : trait doré qui respire */
   .plan .layer.is-cur .ln{stroke:var(--gold-light); stroke-width:var(--w); animation:breathe 2.4s ease-in-out infinite;}
   .plan .layer.is-cur .fl{opacity:.35;}
-  @keyframes breathe{0%,100%{opacity:1;} 50%{opacity:.45;}}
+  @keyframes breathe{0%,100%{opacity:1;} 50%{opacity:.7;}}
   /* Le plan se dessine une fois, quand il arrive à l'écran */
   .js .plan:not(.is-static) .layer.is-done .ln:not(.chalk){stroke-dasharray:var(--len, 0) var(--len, 0); stroke-dashoffset:var(--len, 0);}
   .js .plan:not(.is-static) .layer.is-done .fl{opacity:0;}
@@ -243,26 +243,51 @@
   @keyframes draw{to{stroke-dashoffset:0;}}
   @keyframes fadein{to{opacity:1;}}
 
-  .stepper{display:grid; gap:0; margin:40px 0 0; padding:0; list-style:none; counter-reset:st;}
+  /* « En ce moment » : l'étape active, lisible d'un coup d'œil */
+  .now{display:grid; gap:6px; margin:0 0 32px; padding:20px; border-radius:14px; background:rgba(201,171,120,.1); box-shadow:inset 0 0 0 1px rgba(201,171,120,.34);}
+  .now-k{display:flex; align-items:center; gap:8px; margin:0; font:500 .875rem/1.3 var(--sans); color:var(--gold-light);}
+  .now-k::before{content:""; width:8px; height:8px; border-radius:50%; background:currentColor; animation:pulse 1.8s var(--ease) infinite;}
+  .now.is-static .now-k::before{animation:none;}
+  .now-t{margin:0; font:400 clamp(1.375rem, 3vw, 1.875rem)/1.2 var(--serif); color:var(--on-night); text-wrap:balance;}
+  .now-n{margin:0; font-size:.9375rem; color:var(--on-night-2);}
+  .now .btn{justify-self:start; margin-top:12px;}
+  @media (min-width:720px){ .now{grid-template-columns:minmax(0, 1fr) auto; column-gap:32px; padding:24px 28px;} .now > p{grid-column:1;} .now .btn{grid-column:2; grid-row:1 / span 3; align-self:center; margin:0;} }
+  .plan-legend{display:flex; flex-wrap:wrap; gap:8px 24px; margin:24px 0 0; padding:0; list-style:none; font-size:.875rem; color:var(--on-night-2);}
+  .plan-legend li{display:flex; align-items:center; gap:10px;}
+  .plan-legend i{width:28px; height:0; border-top:3px solid var(--on-night); border-radius:2px;}
+  .plan-legend .cur i{border-color:var(--gold-light);}
+  .plan-legend .todo i{border-top:2px dashed rgba(245,246,241,.5); border-radius:0;}
+
+  /* Frise des étapes : trait plein = terminé, doré = en cours, pointillés = à venir */
+  .stepper{display:grid; gap:0; margin:40px 0 0; padding:0; list-style:none;}
   .stepper li{position:relative;}
-  .stepper a{display:grid; grid-template-columns:36px minmax(0, 1fr); column-gap:16px; padding:14px 0; text-decoration:none; color:inherit; border-top:1px solid var(--line-night);}
+  .stepper li::before{content:""; position:absolute; left:17px; top:46px; bottom:-10px; width:0; border-left:2px dashed rgba(245,246,241,.26);}
+  .stepper li:last-child::before{display:none;}
+  .stepper li.st--terminee::before{border-left:2px solid rgba(245,246,241,.85);}
+  .stepper li.st--en-cours::before{left:17px; width:2px; border:0; background:linear-gradient(180deg, var(--gold-light) 50%, transparent 50%), repeating-linear-gradient(180deg, rgba(245,246,241,.26) 0 6px, transparent 6px 11px);}
+  .stepper a{display:grid; grid-template-columns:36px minmax(0, 1fr) auto; column-gap:16px; row-gap:2px; align-items:start; min-height:64px; padding:10px 0 14px; text-decoration:none; color:inherit;}
   .st-dot{grid-row:span 2; width:36px; height:36px; display:grid; place-items:center; border-radius:50%; font:500 .9375rem/1 var(--serif); color:var(--on-night-3); box-shadow:inset 0 0 0 1px var(--line-night);}
   .st-dot svg{width:16px; height:16px;}
   .st--terminee .st-dot{background:var(--on-night); color:var(--night); box-shadow:none;}
   .st--en-cours .st-dot{background:var(--gold-light); color:var(--night); box-shadow:0 0 0 6px rgba(201,171,120,.18);}
-  .st-title{font:500 1.0625rem/1.35 var(--serif); color:var(--on-night); font-variation-settings:'opsz' 24;}
+  .st-title{padding-top:6px; font:500 1.0625rem/1.35 var(--serif); color:var(--on-night); font-variation-settings:'opsz' 24;}
   .st--a-venir .st-title{color:var(--on-night-2);}
-  .st-meta{font-size:.8125rem; color:var(--on-night-3);}
+  .stepper .chip{margin-top:5px;}
+  .st-meta{grid-column:2 / -1; font-size:.875rem; color:var(--on-night-3);}
+  .st--en-cours .st-meta{color:var(--gold-light);}
   .stepper a:hover .st-title{text-decoration:underline; text-decoration-color:rgba(245,246,241,.35); text-underline-offset:4px;}
   @media (min-width:860px){
     .stepper{grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); column-gap:16px;}
-    .stepper a{grid-template-columns:1fr; row-gap:10px; padding:20px 0 0; border-top:0;}
-    .stepper li::before{content:""; position:absolute; left:44px; right:-12px; top:38px; height:1px; background:var(--line-night);}
-    .stepper li:last-child::before{display:none;}
-    .stepper li.st--terminee::before{background:rgba(245,246,241,.55);}
+    .stepper a{grid-template-columns:1fr; row-gap:8px; justify-items:start; padding:20px 0 0;}
+    .stepper li::before, .stepper li.st--terminee::before, .stepper li.st--en-cours::before{left:46px; right:-10px; top:37px; bottom:auto; width:auto; height:0; border:0; background:none; border-top:2px dashed rgba(245,246,241,.26);}
+    .stepper li.st--terminee::before{border-top:2px solid rgba(245,246,241,.85);}
+    .stepper li.st--en-cours::before{border:0; height:2px; background:linear-gradient(90deg, var(--gold-light) 50%, transparent 50%), repeating-linear-gradient(90deg, rgba(245,246,241,.26) 0 6px, transparent 6px 11px);}
     .st-dot{grid-row:auto;}
+    .st-title{padding-top:4px;}
+    .stepper .chip{margin:0; grid-row:2;}
+    .st-meta{grid-column:1;}
   }
-  @media (min-width:960px){ .avance{padding:120px 0;} .avance-head{margin-bottom:56px;} .stepper{margin-top:56px;} }
+  @media (min-width:960px){ .avance{padding:120px 0;} .avance-head{margin-bottom:48px;} .now{margin-bottom:48px;} .stepper{margin-top:56px;} }
 
   /* ============ LA PANCARTE ============ */
   .section{padding:80px 0;}
@@ -304,6 +329,13 @@
   .entry-title{margin-bottom:14px; font:400 clamp(1.625rem, 3.4vw, 2.375rem)/1.12 var(--serif); letter-spacing:-.015em; color:var(--ink); text-wrap:balance; font-variation-settings:'opsz' 48;}
   .entry-text{display:grid; gap:12px; max-width:40em; font-size:1.0625rem; line-height:1.65; color:var(--ink-2);}
   @media (max-width:599px){ .entry-head{grid-template-columns:1fr;} .entry-num{margin-bottom:12px;} }
+  .tasks{display:grid; gap:0; margin:4px 0; padding:0; list-style:none; border-top:1px solid var(--line);}
+  .tasks li{display:grid; grid-template-columns:22px minmax(0, 1fr); gap:12px; align-items:start; padding:11px 0; border-bottom:1px solid var(--line); font-size:1rem; line-height:1.45; color:var(--ink);}
+  .tasks .tk{display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--brand); color:#fff;}
+  .tasks .tk svg{width:12px; height:12px;}
+  .tasks .is-open .tk{background:transparent; box-shadow:inset 0 0 0 2px var(--gold);}
+  .tasks .is-open .tk::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--gold);}
+  .tasks small{margin-left:8px; font-size:.875rem; color:var(--gold-ink); white-space:nowrap;}
 
   .vid{margin:0;}
   .vid-frame{position:relative; overflow:hidden; border-radius:12px; background:#0B1A15; aspect-ratio:16 / 9;}
@@ -325,6 +357,8 @@
   .tile.m-hide{display:none;}
   .tile .more{position:absolute; inset:0; display:grid; place-items:center; background:rgba(11,26,21,.55); color:#fff; font:400 2rem/1 var(--serif); letter-spacing:-.01em;}
   .tile .more-d{display:none;}
+  .tile .cap{display:none; position:absolute; left:0; right:0; bottom:0; padding:36px 14px 12px; background:linear-gradient(180deg, rgba(11,26,21,0), rgba(11,26,21,.78)); color:#fff; font:500 .875rem/1.35 var(--sans); text-align:left;}
+  .tile.m-span .cap{display:block;}
   .see-all{margin-top:12px;}
   @media (min-width:720px){
     .mosaic{grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px;}
@@ -336,6 +370,7 @@
     .tile.d-span3{grid-column:span 3; aspect-ratio:21 / 9;}
     .tile .more-m{display:none;}
     .tile .more-d{display:grid;}
+    .tile .cap{display:block;}
   }
   .entry-share{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding-top:20px; border-top:1px solid var(--line);}
   .entry-share span.lbl{margin-right:auto; font-size:.875rem; color:var(--ink-3);}
@@ -516,25 +551,25 @@
         <a href="https://www.cotizup.com/@suleyman-et-kabir-humanity/sadaka-jarya-orphelins-mosquee" target="_blank" rel="noopener" class="link"><span data-i18n="nav.faire-un-don">Faire un don</span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
       </div>
       <dl class="registry" data-reveal style="--d:300ms">
-        <div><dt data-i18n="chantier.reg-avancement">Avancement</dt><dd class="num" id="reg-step">Étape 1 sur 6</dd></div>
-        <div><dt data-i18n="chantier.reg-medias">Publiés depuis le terrain</dt><dd class="num" id="reg-media">8 photos · 1 vidéo</dd></div>
-        <div><dt data-i18n="chantier.reg-maj">Dernière mise à jour</dt><dd class="num" id="reg-maj">14 décembre 2026</dd></div>
+        <div><dt data-i18n="chantier.reg-avancement">Avancement</dt><dd class="num" id="reg-step">Étape 2 sur 6</dd></div>
+        <div><dt data-i18n="chantier.reg-medias">Publiés depuis le terrain</dt><dd class="num" id="reg-media">12 photos · 2 vidéos</dd></div>
+        <div><dt data-i18n="chantier.reg-maj">Dernière mise à jour</dt><dd class="num" id="reg-maj">22 décembre 2026</dd></div>
       </dl>
     </div>
 
     <div class="c-hero-media" data-reveal style="--d:200ms">
       <figure class="arch">
         <div class="arch-frame">
-          <img id="hero-img" src="/chantier/etape-1/07-vue-du-ciel-800.jpg"
-               srcset="/chantier/etape-1/07-vue-du-ciel-800.jpg 800w, /chantier/etape-1/07-vue-du-ciel.jpg 1600w"
-               sizes="(min-width:960px) 520px, 100vw" width="800" height="450" fetchpriority="high" decoding="async"
-               alt="Vue du ciel : les mains levées, à côté du terrain tracé.">
+          <img id="hero-img" src="/chantier/etape-2-03-pieces-qui-se-dessinent-800.jpg"
+               srcset="/chantier/etape-2-03-pieces-qui-se-dessinent-800.jpg 800w, /chantier/etape-2-03-pieces-qui-se-dessinent.jpg 1600w"
+               sizes="(min-width:960px) 520px, 100vw" width="800" height="600" fetchpriority="high" decoding="async"
+               alt="Les murs dessinent déjà les pièces de l'orphelinat.">
         </div>
         <div class="plaque" aria-live="polite">
-          <p class="pl-top"><span class="chip chip--terminee" id="pl-chip">Étape 1 · Terminée</span><span id="pl-date">Décembre 2026</span></p>
-          <p class="pl-title" id="pl-title">Traçage du terrain et premier coup de pelle</p>
+          <p class="pl-top"><span class="chip chip--en-cours" id="pl-chip">Étape 2 · En cours</span><span id="pl-date">Décembre 2026</span></p>
+          <p class="pl-title" id="pl-title">Fondations</p>
           <div class="pl-steps" id="pl-steps" aria-hidden="true"></div>
-          <p class="pl-next" id="pl-next">Prochaine étape : Fondations</p>
+          <p class="pl-next" id="pl-next">Prochaine étape : Élévation des murs</p>
         </div>
       </figure>
     </div>
@@ -547,12 +582,50 @@
     <div class="avance-head" data-reveal>
       <span class="kicker" data-i18n="chantier.avancement.kicker">Avancement</span>
       <h2 class="h2" id="avance-title" data-i18n="chantier.avancement.titre">Où en est le chantier ?</h2>
-      <p class="lead" data-i18n="chantier.avancement.texte">Le dessin de l'orphelinat se complète à chaque étape franchie. En pointillés : ce qu'il reste à construire, inch'Allah.</p>
+      <p class="lead" data-i18n="chantier.avancement.texte">Le dessin de l'orphelinat se complète à chaque étape. En blanc, ce qui est terminé ; en doré, ce qui se construit en ce moment ; en pointillés, ce qu'il reste à faire, inch'Allah.</p>
+    </div>
+    <div class="now" id="now" data-reveal>
+      <p class="now-k" id="now-k">En ce moment</p>
+      <p class="now-t" id="now-t">Étape 2 sur 6 : Fondations</p>
+      <p class="now-n" id="now-n">Prochaine étape : Élévation des murs</p>
+      <a href="#etape-2" class="btn btn-gold" id="now-link" data-i18n="chantier.voir-etape">Voir cette étape en images</a>
     </div>
     <div class="plan" id="plan" role="img" aria-label="Dessin de l'orphelinat">
       <div class="plan-grid" aria-hidden="true"></div>
     </div>
+    <ul class="plan-legend" aria-hidden="true">
+      <li><i></i><span data-i18n="chantier.statut.terminee">Terminée</span></li>
+      <li class="cur"><i></i><span data-i18n="chantier.statut.en-cours">En cours</span></li>
+      <li class="todo"><i></i><span data-i18n="chantier.statut.a-venir">À venir</span></li>
+    </ul>
     <ol class="stepper" id="stepper"></ol>
+  </div>
+</section>
+
+<!-- ============ JOURNAL DU CHANTIER : CHAQUE ÉTAPE, DE LA PLUS RÉCENTE À LA PLUS ANCIENNE ============
+     Contenu géré depuis /admin/chantier (réservé à l'association). Repli : /chantier/donnees.json -->
+<section class="journal" id="journal" aria-labelledby="journal-title">
+  <div class="wrap">
+    <div class="journal-head" data-reveal>
+      <span class="kicker" data-i18n="chantier.journal.kicker">Journal du chantier</span>
+      <h2 class="h2" id="journal-title" data-i18n="chantier.journal.titre">Chaque étape, en photos et en vidéos</h2>
+      <p class="lead" data-i18n="chantier.journal.texte">De la plus récente à la plus ancienne. Touchez une photo pour l'agrandir.</p>
+    </div>
+    <div class="entries" id="entries" aria-live="polite">
+      <p class="journal-empty" data-i18n="chantier.chargement">Chargement du journal du chantier…</p>
+    </div>
+    <noscript><p class="journal-empty">Le journal du chantier a besoin de JavaScript pour afficher les photos et les vidéos. / The construction journal needs JavaScript to show the photos and videos.</p></noscript>
+  </div>
+</section>
+
+<section class="next" id="a-venir" aria-labelledby="next-title" hidden>
+  <div class="wrap">
+    <div class="next-head" data-reveal>
+      <span class="kicker" style="margin:0" data-i18n="chantier.a-venir.kicker">La suite</span>
+      <h2 class="h2" id="next-title" data-i18n="chantier.a-venir.titre">Les prochaines étapes</h2>
+      <p class="lead" data-i18n="chantier.a-venir.texte">Elles seront publiées ici, avec leurs photos et leurs vidéos, au fil de la construction.</p>
+    </div>
+    <ol class="next-list" id="next-list"></ol>
   </div>
 </section>
 
@@ -583,33 +656,6 @@
       </div>
       <figcaption data-i18n="chantier.pancarte.legende">La pancarte officielle du chantier</figcaption>
     </figure>
-  </div>
-</section>
-
-<!-- ============ JOURNAL DU CHANTIER : CHAQUE ÉTAPE, DE LA PLUS RÉCENTE À LA PLUS ANCIENNE ============
-     Contenu géré depuis /admin/chantier (réservé à l'association). Repli : /chantier/donnees.json -->
-<section class="journal" id="journal" aria-labelledby="journal-title">
-  <div class="wrap">
-    <div class="journal-head" data-reveal>
-      <span class="kicker" data-i18n="chantier.journal.kicker">Journal du chantier</span>
-      <h2 class="h2" id="journal-title" data-i18n="chantier.journal.titre">Chaque étape, en photos et en vidéos</h2>
-      <p class="lead" data-i18n="chantier.journal.texte">De la plus récente à la plus ancienne. Touchez une photo pour l'agrandir.</p>
-    </div>
-    <div class="entries" id="entries" aria-live="polite">
-      <p class="journal-empty" data-i18n="chantier.chargement">Chargement du journal du chantier…</p>
-    </div>
-    <noscript><p class="journal-empty">Le journal du chantier a besoin de JavaScript pour afficher les photos et les vidéos. / The construction journal needs JavaScript to show the photos and videos.</p></noscript>
-  </div>
-</section>
-
-<section class="next" id="a-venir" aria-labelledby="next-title" hidden>
-  <div class="wrap">
-    <div class="next-head" data-reveal>
-      <span class="kicker" style="margin:0" data-i18n="chantier.a-venir.kicker">La suite</span>
-      <h2 class="h2" id="next-title" data-i18n="chantier.a-venir.titre">Les prochaines étapes</h2>
-      <p class="lead" data-i18n="chantier.a-venir.texte">Elles seront publiées ici, avec leurs photos et leurs vidéos, au fil de la construction.</p>
-    </div>
-    <ol class="next-list" id="next-list"></ol>
   </div>
 </section>
 
@@ -667,7 +713,7 @@
 <!-- ============ BARRE MOBILE : AVANCEMENT + DON ============ -->
 <div class="dock" id="dock" inert>
   <div class="dock-info">
-    <p id="dock-text">Chantier : étape 1 sur 6</p>
+    <p id="dock-text">Chantier : étape 2 sur 6</p>
     <div class="dock-track" id="dock-track" aria-hidden="true"></div>
   </div>
   <a href="https://www.cotizup.com/@suleyman-et-kabir-humanity/sadaka-jarya-orphelins-mosquee" target="_blank" rel="noopener" class="btn btn-gold" data-i18n="nav.faire-un-don">Faire un don</a>
@@ -899,6 +945,23 @@
     $('plan').setAttribute('aria-label', t('chantier.aria-dessin', { p: s.done, t: s.total }));
   }
 
+  // ===== « EN CE MOMENT » =====
+  function renderNow(s) {
+    const x = s.curIndex >= 0 ? { e: data.etapes[s.curIndex], i: s.curIndex } : s.latest;
+    $('now').hidden = !x;
+    if (!x) return;
+    const live = x.e.statut === 'en-cours';
+    $('now').classList.toggle('is-static', !live);
+    $('now-k').textContent = t(live ? 'chantier.maintenant' : 'chantier.derniere');
+    $('now-t').textContent = t('chantier.etape-sur', { n: x.i + 1, t: s.total }) + (lang === 'en' ? ': ' : ' : ') + tr(x.e.titre);
+    $('now-n').textContent = s.next ? t('chantier.prochaine', { x: tr(s.next.titre) }) : t('chantier.tout-termine');
+    $('now-link').setAttribute('href', '#' + x.e.id);
+  }
+  function mediaCount(e) {
+    const p = photosOf(e).length, v = videosOf(e).length;
+    return [p ? plural(p, 'chantier.photo-1', 'chantier.photos') : '', v ? plural(v, 'chantier.video-1', 'chantier.videos') : ''].filter(Boolean).map((x) => x.replace(/ /g, '\u00a0')).join(' · ');
+  }
+
   // ===== FRISE DES ÉTAPES =====
   function renderStepper() {
     const ol = $('stepper');
@@ -906,18 +969,35 @@
     data.etapes.forEach((e, i) => {
       const pub = isPublished(e);
       const dot = el('span', { class: 'st-dot', 'aria-hidden': 'true' }, [e.statut === 'terminee' ? icon('i-check') : String(i + 1)]);
-      const meta = t('chantier.statut.' + e.statut) + (e.date ? ' · ' + fmtDate(e.date, true) : '');
+      const meta = pub ? [e.date ? fmtDate(e.date) : '', mediaCount(e)].filter(Boolean).join(' · ') : '';
       ol.appendChild(el('li', { class: 'st--' + e.statut }, [
         el('a', { href: pub ? '#' + e.id : '#a-venir' }, [
           dot,
           el('span', { class: 'st-title' }, [el('span', { class: 'vh', text: t('chantier.etape', { n: i + 1 }) + ' : ' }), tr(e.titre)]),
-          el('span', { class: 'st-meta', text: meta }),
+          el('span', { class: 'chip chip--' + e.statut, text: t('chantier.statut.' + e.statut) }),
+          meta ? el('span', { class: 'st-meta', text: meta }) : null,
         ]),
       ]));
     });
   }
 
   // ===== JOURNAL =====
+  // Texte d'une étape. Une ligne qui commence par « + » = tâche faite, par « - » = tâche en cours.
+  function richText(txt) {
+    const out = [];
+    let list = null;
+    txt.split(/\n+/).map((l) => l.trim()).filter(Boolean).forEach((l) => {
+      const m = l.match(/^([+\-–•])\s+(.+)$/);
+      if (!m) { list = null; out.push(el('p', { text: l })); return; }
+      const done = m[1] === '+';
+      if (!list) { list = el('ul', { class: 'tasks' }); out.push(list); }
+      list.appendChild(el('li', { class: done ? null : 'is-open' }, [
+        el('span', { class: 'tk', 'aria-hidden': 'true' }, [done ? icon('i-check') : null]),
+        el('span', {}, [m[2], done ? el('span', { class: 'vh', text: ' (' + t('chantier.tache-faite') + ')' }) : el('small', { text: t('chantier.statut.en-cours') })]),
+      ]));
+    });
+    return out;
+  }
   function videoBlock(m) {
     const caption = tr(m.legende);
     const frame = el('div', { class: 'vid-frame' });
@@ -985,6 +1065,7 @@
           width: p.l || 800, height: p.h || 600, loading: stageIndex === 0 && i < 3 ? 'eager' : 'lazy', decoding: 'async', alt: capTxt,
         }),
       ]);
+      if (capTxt && !(n > visM && i === visM - 1)) b.appendChild(el('span', { class: 'cap', 'aria-hidden': 'true', text: capTxt }));
       if (n > visM && i === visM - 1) b.appendChild(el('span', { class: 'more more-m', 'aria-hidden': 'true', text: t('chantier.plus-photos', { n: n - visM }) }));
       if (n > visD && i === visD - 1) b.appendChild(el('span', { class: 'more more-d', 'aria-hidden': 'true', text: t('chantier.plus-photos', { n: n - visD }) }));
       b.addEventListener('click', () => openLightbox(photos, i, b));
@@ -1020,7 +1101,7 @@
       box.appendChild(el('p', { class: 'journal-empty', text: t('chantier.vide') }));
     }
     pub.forEach(({ e, i }, k) => {
-      const paras = tr(e.texte).split(/\n{2,}/).filter(Boolean).map((p) => el('p', { text: p }));
+      const paras = richText(tr(e.texte));
       const head = el('header', { class: 'entry-head' }, [
         el('p', { class: 'entry-num num', 'aria-hidden': 'true', text: pad(i + 1) }),
         el('div', {}, [
@@ -1060,6 +1141,7 @@
     const s = summary();
     renderHero(s);
     renderPlan(s);
+    renderNow(s);
     renderStepper();
     renderJournal();
     if (location.hash && !render.jumped) {
