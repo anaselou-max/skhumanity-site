@@ -675,6 +675,22 @@
       fr: "À venir",
       en: "Coming up"
     },
+    "chantier.maintenant": {
+      fr: "En ce moment",
+      en: "Right now"
+    },
+    "chantier.derniere": {
+      fr: "Dernière étape terminée",
+      en: "Latest completed stage"
+    },
+    "chantier.voir-etape": {
+      fr: "Voir cette étape en images",
+      en: "See this stage in pictures"
+    },
+    "chantier.tache-faite": {
+      fr: "fait",
+      en: "done"
+    },
     "chantier.avancement.kicker": {
       fr: "Avancement",
       en: "Progress"
@@ -684,8 +700,8 @@
       en: "How far along is the construction?"
     },
     "chantier.avancement.texte": {
-      fr: "Le dessin de l'orphelinat se complète à chaque étape franchie. En pointillés : ce qu'il reste à construire, inch'Allah.",
-      en: "The drawing of the orphanage fills in with every stage completed. Dotted lines show what is still to be built, insha'Allah."
+      fr: "Le dessin de l'orphelinat se complète à chaque étape. En blanc, ce qui est terminé ; en doré, ce qui se construit en ce moment ; en pointillés, ce qu'il reste à faire, inch'Allah.",
+      en: "The drawing of the orphanage fills in stage by stage. White shows what is finished, gold what is being built right now, and dotted lines what is still to come, insha'Allah."
     },
     "chantier.aria-dessin": {
       fr: "Dessin de l'orphelinat : {p} étape(s) terminée(s) sur {t}.",
