@@ -182,7 +182,14 @@
   .arch{position:relative; width:min(100%, 520px); margin:0 auto; padding:0 0 96px;}
   .arch-frame{position:relative;}
   .arch-frame::before{content:""; position:absolute; inset:-12px -12px 0; z-index:0; pointer-events:none; border:1px solid rgba(17,57,46,.28); border-bottom:0; border-radius:50% 50% 0 0 / 41% 41% 0 0;}
-  .arch img{position:relative; z-index:1; width:100%; aspect-ratio:4 / 5; object-fit:cover; object-position:50% 50%; border-radius:50% 50% 12px 12px / 40% 40% 12px 12px; background:var(--paper-2);}
+  /* Slide : une photo par étape publiée, à faire glisser sous l'arche */
+  .arch-view{position:relative; z-index:1; isolation:isolate; overflow:hidden; aspect-ratio:4 / 5; border-radius:50% 50% 12px 12px / 40% 40% 12px 12px; background:var(--paper-2); touch-action:pan-y; -webkit-user-select:none; user-select:none;}
+  .arch-view.is-slider{cursor:grab;}
+  .arch-view.is-drag{cursor:grabbing;}
+  .arch-slide{position:absolute; inset:0; display:block; overflow:hidden; -webkit-tap-highlight-color:transparent;}
+  .arch-slide:focus-visible{outline-offset:-6px;}
+  .is-slider .arch-slide{will-change:transform;}
+  .arch-slide img{width:100%; height:100%; object-fit:cover; object-position:50% 50%; -webkit-user-drag:none;}
   .plaque{position:absolute; z-index:2; left:50%; bottom:0; transform:translateX(-50%); width:calc(100% - 32px); max-width:400px; padding:18px 20px; border-radius:16px; background:var(--card); border:1px solid var(--line); box-shadow:0 8px 24px rgba(22,32,27,.08);}
   .pl-top{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; font-size:.8125rem; color:var(--ink-3);}
   .pl-title{margin-bottom:14px; font:500 1.125rem/1.3 var(--serif); color:var(--ink); font-variation-settings:'opsz' 24;}
@@ -190,7 +197,18 @@
   .pl-steps i{height:6px; border-radius:2px; background:var(--paper-2); box-shadow:inset 0 0 0 1px rgba(22,32,27,.06);}
   .pl-steps i.on{background:linear-gradient(180deg, #C4A473, #977645); box-shadow:none;}
   .pl-steps i.cur{background:linear-gradient(90deg, rgba(174,139,83,.55) 50%, var(--paper-2) 50%); box-shadow:inset 0 0 0 1px var(--gold);}
-  .pl-next{font-size:.8125rem; color:var(--ink-2);}
+  .pl-steps i.view{outline:1.5px solid var(--brand); outline-offset:2px;}
+  .pl-foot{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .pl-next{font-size:.8125rem; line-height:1.45; color:var(--ink-2);}
+  .pl-nav{display:flex; gap:8px; flex-shrink:0;}
+  .pl-nav[hidden]{display:none;}
+  .pl-swap{animation:plswap .45s var(--ease);}
+  @keyframes plswap{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+  .rnd{width:44px; height:44px; display:grid; place-items:center; padding:0; border:0; border-radius:50%; cursor:pointer; background:var(--brand); color:#fff; transition:background-color .16s var(--ease), transform .16s var(--ease), opacity .16s var(--ease);}
+  .rnd:hover{background:var(--brand-2);}
+  .rnd:active{transform:scale(.94);}
+  .rnd:disabled{background:transparent; color:var(--ink-3); box-shadow:inset 0 0 0 1px var(--line-2); opacity:.6; cursor:default; transform:none;}
+  .rnd svg{width:20px; height:20px;}
   @media (max-width:959px){
     .c-hero-grid{gap:0;}
     .c-hero-text{display:contents;}
@@ -349,28 +367,40 @@
   .vid figcaption{margin-top:12px; font-size:.9375rem; color:var(--ink-2);}
   .vid figcaption small{display:block; margin-top:2px; font-size:.8125rem; color:var(--ink-3);}
 
-  .mosaic{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px;}
-  .tile{position:relative; display:block; width:100%; padding:0; border:0; overflow:hidden; border-radius:8px; cursor:zoom-in; background:var(--paper-2); aspect-ratio:4 / 3;}
-  .tile img{width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease), filter .3s var(--ease);}
-  .tile:hover img{transform:scale(1.03);}
-  .tile.m-span{grid-column:span 2; aspect-ratio:3 / 2;}
-  .tile.m-hide{display:none;}
-  .tile .more{position:absolute; inset:0; display:grid; place-items:center; background:rgba(11,26,21,.55); color:#fff; font:400 2rem/1 var(--serif); letter-spacing:-.01em;}
-  .tile .more-d{display:none;}
-  .tile .cap{display:none; position:absolute; left:0; right:0; bottom:0; padding:36px 14px 12px; background:linear-gradient(180deg, rgba(11,26,21,0), rgba(11,26,21,.78)); color:#fff; font:500 .875rem/1.35 var(--sans); text-align:left;}
-  .tile.m-span .cap{display:block;}
-  .see-all{margin-top:12px;}
+  /* Carrousel 3D : les photos tournent sur un anneau, au doigt, à la souris ou aux flèches */
+  .c3{display:grid; gap:4px; min-width:0;}
+  .c3-stage{
+    position:relative; overflow:hidden; margin:0 calc(var(--gutter) * -1); padding:28px 0 60px;
+    touch-action:pan-y; -webkit-user-select:none; user-select:none; cursor:grab;
+  }
+  .c3-stage.is-drag{cursor:grabbing;}
+  .c3-stage.is-one{cursor:default;}
+  .c3-ring{position:relative; width:var(--cw, 300px); height:var(--ch, 225px); margin:0 auto;}
+  .c3-card{
+    position:absolute; inset:0; display:block; width:100%; height:100%; padding:0; border:0; border-radius:16px; cursor:inherit;
+    background:var(--paper-2); will-change:transform, opacity; -webkit-tap-highlight-color:transparent;
+    box-shadow:0 30px 44px -26px rgba(17,42,33,.6), 0 10px 20px -14px rgba(22,32,27,.35);
+  }
+  .c3-card img{width:100%; height:100%; object-fit:cover; border-radius:inherit; pointer-events:none; -webkit-user-drag:none;}
+  .c3-veil{position:absolute; inset:0; border-radius:inherit; background:var(--paper); opacity:var(--veil, 0); pointer-events:none;}
+  .c3-card::after{content:""; position:absolute; inset:-3px; border-radius:19px; border:3px solid var(--gold); opacity:0; transition:opacity .3s var(--ease); pointer-events:none;}
+  .c3-card.is-on{cursor:zoom-in;}
+  .is-drag .c3-card.is-on{cursor:grabbing;}
+  .c3-card.is-on::after{opacity:1;}
+  .c3-card:focus-visible{outline:3px solid var(--brand); outline-offset:5px; border-radius:16px;}
+  .c3-zoom{position:absolute; right:10px; bottom:10px; width:36px; height:36px; display:grid; place-items:center; border-radius:50%; background:rgba(11,26,21,.62); color:#fff; opacity:0; transition:opacity .3s var(--ease); pointer-events:none;}
+  .c3-zoom svg{width:18px; height:18px;}
+  .is-on .c3-zoom{opacity:1;}
+  .c3-bar{display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:8px 20px; align-items:center;}
+  .c3-count{font-size:.9375rem; color:var(--ink-3);}
+  .c3-cap{grid-column:1 / -1; min-height:2.6em; font:400 1.25rem/1.3 var(--serif); color:var(--ink); text-wrap:pretty; font-variation-settings:'opsz' 28;}
+  .c3-nav{display:flex; gap:8px;}
+  .c3-hint{grid-column:1 / -1; font-size:.875rem; color:var(--ink-3);}
   @media (min-width:720px){
-    .mosaic{grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px;}
-    .tile.m-span{grid-column:auto; aspect-ratio:4 / 3;}
-    .tile.m-hide{display:block;}
-    .tile.d-hide{display:none;}
-    .tile.d-big{grid-column:span 2; grid-row:span 2; aspect-ratio:auto;}
-    .tile.d-span2{grid-column:span 2; aspect-ratio:auto;}
-    .tile.d-span3{grid-column:span 3; aspect-ratio:21 / 9;}
-    .tile .more-m{display:none;}
-    .tile .more-d{display:grid;}
-    .tile .cap{display:block;}
+    .c3-stage{margin:0; padding:36px 0 76px; -webkit-mask-image:linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image:linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);}
+    .c3-bar{width:min(100%, 600px); margin:0 auto;}
+    .c3-cap{font-size:1.375rem;}
+    .rnd{width:48px; height:48px;}
   }
   .entry-share{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding-top:20px; border-top:1px solid var(--line);}
   .entry-share span.lbl{margin-right:auto; font-size:.875rem; color:var(--ink-3);}
@@ -464,6 +494,7 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
@@ -560,16 +591,24 @@
     <div class="c-hero-media" data-reveal style="--d:200ms">
       <figure class="arch">
         <div class="arch-frame">
-          <img id="hero-img" src="/chantier/etape-2-03-pieces-qui-se-dessinent-800.jpg"
+          <div class="arch-view" id="arch-view">
+          <a class="arch-slide" href="#etape-2"><img src="/chantier/etape-2-03-pieces-qui-se-dessinent-800.jpg"
                srcset="/chantier/etape-2-03-pieces-qui-se-dessinent-800.jpg 800w, /chantier/etape-2-03-pieces-qui-se-dessinent.jpg 1600w"
                sizes="(min-width:960px) 520px, 100vw" width="800" height="600" fetchpriority="high" decoding="async"
-               alt="Les murs dessinent déjà les pièces de l'orphelinat.">
+               draggable="false" alt="Les murs dessinent déjà les pièces de l'orphelinat."></a>
+          </div>
         </div>
-        <div class="plaque" aria-live="polite">
+        <div class="plaque" id="plaque" aria-live="polite">
           <p class="pl-top"><span class="chip chip--en-cours" id="pl-chip">Étape 2 · En cours</span><span id="pl-date">Décembre 2026</span></p>
           <p class="pl-title" id="pl-title">Fondations</p>
           <div class="pl-steps" id="pl-steps" aria-hidden="true"></div>
-          <p class="pl-next" id="pl-next">Prochaine étape : Élévation des murs</p>
+          <div class="pl-foot">
+            <p class="pl-next" id="pl-next">Prochaine étape : Élévation des murs</p>
+            <div class="pl-nav" id="pl-nav" hidden>
+              <button class="rnd" type="button" id="pl-prev" aria-label="Étape précédente"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+              <button class="rnd" type="button" id="pl-suiv" aria-label="Étape suivante"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+            </div>
+          </div>
         </div>
       </figure>
     </div>
@@ -788,6 +827,75 @@
   }
   function plural(n, one, many) { return t(n === 1 ? one : many, { n: n.toLocaleString(locale()) }); }
 
+  // Textes propres au slide et au carrousel 3D
+  const TXT = {
+    prec: { fr: 'Étape précédente', en: 'Previous stage' },
+    suiv: { fr: 'Étape suivante', en: 'Next stage' },
+    suivante: { fr: 'Étape suivante : ', en: 'Next stage: ' },
+    indice: { fr: "Faites glisser, puis touchez la photo pour l'agrandir.", en: 'Swipe, then tap the photo to enlarge it.' },
+    carrousel: { fr: 'Photos : ', en: 'Photos: ' },
+  };
+
+  // ===== MOUVEMENT (commun au slide d'ouverture et aux carrousels 3D) =====
+  // Ressort : la position rejoint sa cible en douceur ; la boucle s'arrête dès que c'est immobile.
+  function spring(apply, start) {
+    let x = start, v = 0, to = start, raf = 0, last = 0;
+    const frame = (now) => {
+      let dt = Math.min(.04, (now - last) / 1000 || .016);
+      last = now;
+      for (; dt > 0; dt -= .008) { const h = Math.min(dt, .008); v += (-110 * (x - to) - 20 * v) * h; x += v * h; }
+      if (Math.abs(x - to) < .0008 && Math.abs(v) < .01) { x = to; v = 0; raf = 0; } else raf = requestAnimationFrame(frame);
+      apply(x);
+    };
+    return {
+      get x() { return x; },
+      get to() { return to; },
+      set(n) { cancelAnimationFrame(raf); raf = 0; x = to = n; v = 0; apply(x); },
+      go(n, vel) {
+        to = n;
+        if (reduceMotion) { this.set(n); return; }
+        if (vel != null) v = vel;
+        if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+      },
+      stop() { cancelAnimationFrame(raf); raf = 0; },
+    };
+  }
+  // Glissement horizontal au doigt ou à la souris ; le défilement vertical de la page reste libre.
+  function draggable(node, h) {
+    let id = null, x0 = 0, lastX = 0, lastT = 0, v = 0, on = false, moved = false;
+    node.addEventListener('pointerdown', (e) => {
+      if (e.button || id !== null || !h.enabled()) return;
+      id = e.pointerId; x0 = lastX = e.clientX; lastT = e.timeStamp; v = 0; on = false; moved = false;
+    });
+    node.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== id) return;
+      if (!on) {
+        if (Math.abs(e.clientX - x0) < 6) return;
+        on = moved = true; x0 = e.clientX;
+        try { node.setPointerCapture(id); } catch (err) { /* pointeur déjà relâché */ }
+        node.classList.add('is-drag');
+        h.start();
+      }
+      const dt = Math.max(1, e.timeStamp - lastT);
+      v = v * .6 + ((e.clientX - lastX) / dt) * .4;
+      lastX = e.clientX; lastT = e.timeStamp;
+      h.move(e.clientX - x0);
+    });
+    const end = (e) => {
+      if (e.pointerId !== id) return;
+      id = null;
+      if (!on) return;
+      on = false;
+      node.classList.remove('is-drag');
+      h.end(e.timeStamp - lastT > 90 ? 0 : v * 1000);
+    };
+    node.addEventListener('pointerup', end);
+    node.addEventListener('pointercancel', end);
+    // Un glissement n'est pas un clic
+    node.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    node.addEventListener('dragstart', (e) => e.preventDefault());
+  }
+
   // ===== SYNTHÈSE DE L'AVANCEMENT =====
   function summary() {
     const st = data.etapes;
@@ -817,27 +925,117 @@
     $('reg-maj').textContent = data.maj ? fmtDate(data.maj.slice(0, 10)) : '—';
     $('cta-latest').setAttribute('href', latest ? '#' + latest.e.id : '#journal');
 
-    if (latest) {
-      const e = latest.e;
-      const chip = $('pl-chip');
-      chip.className = 'chip chip--' + e.statut;
-      chip.textContent = t('chantier.etape', { n: latest.i + 1 }) + ' · ' + t('chantier.statut.' + e.statut);
-      $('pl-date').textContent = fmtDate(e.date);
-      $('pl-title').textContent = tr(e.titre);
-      const cover = orderedPhotos(e)[0];
-      const img = $('hero-img');
-      if (cover && img.dataset.src !== cover.src) {
-        img.dataset.src = cover.src;
-        img.srcset = cover.mini + ' 800w, ' + cover.src + ' 1600w';
-        img.src = cover.mini;
-      }
-      if (cover) img.alt = tr(cover.legende) || tr(e.titre);
-    }
-    $('pl-next').textContent = s.next ? t('chantier.prochaine', { x: tr(s.next.titre) }) : t('chantier.tout-termine');
-    segs($('pl-steps'));
+    slider.build();
     segs($('dock-track'));
     $('dock-text').textContent = latest ? t('chantier.dock', { n: latest.i + 1, t: s.total }) : '';
   }
+
+  // Slide d'ouverture : une photo par étape publiée. On arrive sur la plus récente ; le slide
+  // rejoue ensuite le chantier une seule fois depuis l'étape 1, puis laisse la main au visiteur.
+  const slider = (function () {
+    const view = $('arch-view'), prev = $('pl-prev'), next = $('pl-suiv');
+    let slides = [], shown = -1, from = 0, timer = 0, touched = false, visible = false;
+    const pos = spring((x) => slides.forEach((s, i) => {
+      const d = i - x;
+      s.a.style.transform = 'translate3d(' + (d * 100).toFixed(3) + '%,0,0)';
+      s.img.style.transform = 'translate3d(' + (-d * 22).toFixed(3) + '%,0,0)';
+      s.a.style.visibility = Math.abs(d) < 1 ? 'visible' : 'hidden';
+    }), 0);
+    const last = () => slides.length - 1;
+
+    function plaque(i, anim) {
+      const { e, i: n } = slides[i];
+      shown = i;
+      const chip = $('pl-chip');
+      chip.className = 'chip chip--' + e.statut;
+      chip.textContent = t('chantier.etape', { n: n + 1 }) + ' · ' + t('chantier.statut.' + e.statut);
+      $('pl-date').textContent = fmtDate(e.date);
+      $('pl-title').textContent = tr(e.titre);
+      const after = data.etapes[n + 1];
+      $('pl-next').textContent = !after ? t('chantier.tout-termine')
+        : (after.statut === 'a-venir' ? t('chantier.prochaine', { x: tr(after.titre) }) : tr(TXT.suivante) + tr(after.titre));
+      segs($('pl-steps'));
+      if (slides.length > 1 && $('pl-steps').children[n]) $('pl-steps').children[n].classList.add('view');
+      prev.disabled = i === 0;
+      next.disabled = i === last();
+      slides.forEach((s, k) => { s.a.tabIndex = k === i ? 0 : -1; if (k === i) s.a.removeAttribute('aria-hidden'); else s.a.setAttribute('aria-hidden', 'true'); });
+      if (anim && !reduceMotion) [$('pl-title'), $('pl-next'), chip].forEach((n2) => { n2.classList.remove('pl-swap'); void n2.offsetWidth; n2.classList.add('pl-swap'); });
+    }
+    function go(i, vel) {
+      i = Math.max(0, Math.min(last(), i));
+      if (i !== shown) plaque(i, true);
+      pos.go(i, vel);
+    }
+    function stopTour() { touched = true; clearTimeout(timer); $('plaque').setAttribute('aria-live', 'polite'); }
+    function tour(i) {
+      clearTimeout(timer);
+      if (touched || reduceMotion || !visible || last() < 1) return;
+      timer = setTimeout(() => {
+        go(i);
+        if (i < last()) tour(i + 1); else stopTour();
+      }, 3800);
+    }
+    prev.addEventListener('click', () => { stopTour(); go(shown - 1); });
+    next.addEventListener('click', () => { stopTour(); go(shown + 1); });
+    view.addEventListener('pointerdown', stopTour);
+    view.addEventListener('focusin', stopTour);
+    view.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowLeft' ? -1 : (e.key === 'ArrowRight' ? 1 : 0);
+      if (!d) return;
+      e.preventDefault(); stopTour(); go(shown + d); slides[shown].a.focus({ preventScroll: true });
+    });
+    draggable(view, {
+      enabled: () => slides.length > 1,
+      start: () => { from = pos.x; },
+      move: (dx) => {
+        let x = from - dx / view.clientWidth;
+        if (x < 0) x *= .3; else if (x > last()) x = last() + (x - last()) * .3;
+        pos.set(x);
+      },
+      end: (v) => { const vs = -v / view.clientWidth; const m = pos.x - from; go(Math.round(pos.x + Math.max(-.6, Math.min(.6, vs * .3)) + (Math.abs(m) > .12 ? Math.sign(m) * .37 : 0)), vs); },
+    });
+
+    function build() {
+      const list = data.etapes.map((e, i) => {
+        const p = orderedPhotos(e)[0], v = videosOf(e).find((m) => m.affiche);
+        return isPublished(e) && (p || v) ? { e, i, p: p || { src: v.affiche, mini: v.affiche, legende: v.legende } } : null;
+      }).filter(Boolean);
+      if (!list.length) return;
+      if (!slides.length) {
+        // La photo déjà affichée par la page est réutilisée : aucun clignotement au chargement
+        const ready = view.querySelector('.arch-slide');
+        slides = list.map((s, k) => {
+          const keep = k === list.length - 1 && ready && ready.querySelector('img').getAttribute('src') === s.p.mini;
+          const img = keep ? ready.querySelector('img') : el('img', {
+            srcset: s.p.mini + ' 800w, ' + s.p.src + ' 1600w', sizes: '(min-width:960px) 520px, 100vw', src: s.p.mini,
+            width: 800, height: 600, decoding: 'async', draggable: 'false',
+          });
+          return { ...s, img, a: keep ? ready : el('a', { class: 'arch-slide' }, [img]) };
+        });
+        view.textContent = '';
+        slides.forEach((s) => view.appendChild(s.a));
+        view.classList.toggle('is-slider', slides.length > 1);
+        $('pl-nav').hidden = slides.length < 2;
+        shown = last();
+        pos.set(shown);
+        if ('IntersectionObserver' in window && last() > 0) {
+          $('plaque').setAttribute('aria-live', 'off');
+          new IntersectionObserver((en) => {
+            visible = en[0].isIntersecting;
+            if (visible) tour(shown === last() ? 0 : shown + 1); else clearTimeout(timer);
+          }, { threshold: .5 }).observe(view);
+        }
+      }
+      slides.forEach((s) => {
+        s.a.setAttribute('href', '#' + s.e.id);
+        s.img.alt = t('chantier.etape', { n: s.i + 1 }) + ' : ' + (tr(s.p.legende) || tr(s.e.titre));
+      });
+      prev.setAttribute('aria-label', tr(TXT.prec));
+      next.setAttribute('aria-label', tr(TXT.suiv));
+      plaque(shown, false);
+    }
+    return { build };
+  })();
 
   // ===== LE PLAN DE L'ORPHELINAT (dessin inspiré de la pancarte) =====
   // 6 couches, de la plus basse à la plus haute : traçage, fondations, murs, toiture, finitions, inauguration.
@@ -1030,48 +1228,161 @@
     return el('figure', { class: 'vid' }, [frame, m.type === 'youtube' ? el('figcaption', {}, [caption || '', el('small', { text: t('chantier.video-youtube') })]) : (caption ? el('figcaption', { text: caption }) : null)]);
   }
 
-  // Mosaïque : une grande photo, puis les suivantes ; « +N » sur la dernière vignette visible.
-  function mosaic(e, stageIndex) {
+  // Carrousel 3D : les photos sont posées sur un anneau vu de l'extérieur. Trois photos ou plus :
+  // l'anneau tourne sans fin. La photo du centre s'ouvre en plein écran, les autres viennent au centre.
+  const STEP = 32 * Math.PI / 180;
+  const mod = (a, n) => ((a % n) + n) % n;
+  let rings = [];
+  const ringIndex = {};
+  function carousel(e) {
     const photos = orderedPhotos(e);
     const n = photos.length;
     if (!n) return null;
-    const visM = Math.min(n, 5);
-    const visD = n >= 3 ? Math.min(n, 6) : n;
-    const grid = el('div', { class: 'mosaic' });
-    photos.forEach((p, i) => {
-      const cls = ['tile'];
-      if (i === 0 || (i >= 1 && i === visM - 1 && (visM - 1) % 2 === 1)) cls.push('m-span');
-      if (i >= visM) cls.push('m-hide');
-      if (i >= visD) cls.push('d-hide');
-      if (n === 1) cls.push('d-span3');
-      else if (n === 2) { if (i === 0) cls.push('d-span2'); }
-      else {
-        if (i === 0) cls.push('d-big');
-        const rowItems = visD - 3;
-        if (i >= 3 && i < visD) {
-          if (rowItems === 1) cls.push('d-span3');
-          else if (rowItems === 2 && i === 3) cls.push('d-span2');
-        }
-      }
+    const loop = n > 2;
+    const lim = loop ? Math.min(n / 2, 2.7) : 2.7;
+    const fade = Math.min(.5, lim - 1);
+    const title = tr(e.titre);
+    let w = 300, radius = 500, active = -1, from = 0, tiltX = 0, tiltY = 0;
+
+    const cards = photos.map((p, i) => {
       const capTxt = tr(p.legende);
-      const big = i === 0 || cls.includes('d-span3');
-      const b = el('button', {
-        class: cls.join(' '), type: 'button',
-        'aria-label': capTxt ? t('chantier.agrandir', { x: capTxt }) : t('chantier.agrandir-sans', { i: i + 1, n: n }),
-      }, [
-        el('img', {
-          src: p.mini, srcset: p.mini + ' 800w, ' + p.src + ' 1600w',
-          sizes: big ? '(min-width:1240px) 800px, (min-width:720px) 66vw, 100vw' : '(min-width:1240px) 400px, (min-width:720px) 33vw, 50vw',
-          width: p.l || 800, height: p.h || 600, loading: stageIndex === 0 && i < 3 ? 'eager' : 'lazy', decoding: 'async', alt: capTxt,
-        }),
+      const veil = el('span', { class: 'c3-veil' });
+      const b = el('button', { class: 'c3-card', type: 'button', 'aria-label': capTxt ? t('chantier.agrandir', { x: capTxt }) : t('chantier.agrandir-sans', { i: i + 1, n: n }) }, [
+        el('img', { srcset: p.mini + ' 800w, ' + p.src + ' 1600w', sizes: '(min-width:720px) 600px, 266px', src: p.mini, width: p.l || 800, height: p.h || 600, loading: 'lazy', decoding: 'async', draggable: 'false', alt: '' }),
+        veil, el('span', { class: 'c3-zoom' }, [icon('i-zoom')]),
       ]);
-      if (capTxt && !(n > visM && i === visM - 1)) b.appendChild(el('span', { class: 'cap', 'aria-hidden': 'true', text: capTxt }));
-      if (n > visM && i === visM - 1) b.appendChild(el('span', { class: 'more more-m', 'aria-hidden': 'true', text: t('chantier.plus-photos', { n: n - visM }) }));
-      if (n > visD && i === visD - 1) b.appendChild(el('span', { class: 'more more-d', 'aria-hidden': 'true', text: t('chantier.plus-photos', { n: n - visD }) }));
-      b.addEventListener('click', () => openLightbox(photos, i, b));
-      grid.appendChild(b);
+      b.addEventListener('click', () => {
+        if (i === active) openLightbox(photos, i, b);
+        else pos.go(pos.to + offset(i, pos.to));
+      });
+      return { b, veil };
     });
-    return grid;
+    const ring = el('div', { class: 'c3-ring' }, cards.map((c) => c.b));
+    const stage = el('div', { class: 'c3-stage' + (n < 2 ? ' is-one' : '') }, [ring]);
+    const count = el('p', { class: 'c3-count num' });
+    const capEl = el('p', { class: 'c3-cap', 'aria-live': 'polite' });
+    const bPrev = el('button', { class: 'rnd', type: 'button', 'aria-label': t('chantier.lb.prec') }, [icon('i-left')]);
+    const bNext = el('button', { class: 'rnd', type: 'button', 'aria-label': t('chantier.lb.suiv') }, [icon('i-right')]);
+
+    function offset(i, x) {
+      if (!loop) return i - x;
+      const d = mod(i - x, n);
+      return d > n / 2 ? d - n : d;
+    }
+    function setActive(k) {
+      if (k === active) return;
+      const first = active < 0, hadFocus = !first && document.activeElement === cards[active].b;
+      active = k;
+      ringIndex[e.id] = k;
+      cards.forEach((c, i) => {
+        c.b.classList.toggle('is-on', i === k);
+        c.b.tabIndex = i === k ? 0 : -1;
+        if (i === k) c.b.removeAttribute('aria-hidden'); else c.b.setAttribute('aria-hidden', 'true');
+      });
+      if (hadFocus) cards[k].b.focus({ preventScroll: true });
+      count.textContent = (k + 1) + ' / ' + n;
+      capEl.textContent = tr(photos[k].legende) || title;
+      if (!first && !reduceMotion) { capEl.classList.remove('pl-swap'); void capEl.offsetWidth; capEl.classList.add('pl-swap'); }
+      if (!loop) { bPrev.disabled = k === 0; bNext.disabled = k === n - 1; }
+    }
+    function draw(x) {
+      const view = 'perspective(' + Math.round(w * 3.2) + 'px) rotateX(' + tiltX + 'deg) rotateY(' + tiltY + 'deg) ';
+      cards.forEach((c, i) => {
+        const d = offset(i, x), a = d * STEP, ad = Math.abs(d);
+        const o = Math.max(0, Math.min(1, (lim - ad) / fade));
+        c.b.style.transform = view + 'translate3d(' + (radius * Math.sin(a)).toFixed(2) + 'px,0,' + (radius * (Math.cos(a) - 1)).toFixed(2) + 'px) rotateY(' + (a * 180 / Math.PI).toFixed(3) + 'deg)';
+        c.b.style.opacity = o.toFixed(3);
+        c.b.style.visibility = o > 0 ? 'visible' : 'hidden';
+        c.b.style.zIndex = String(100 - Math.round(ad * 10));
+        c.veil.style.opacity = Math.min(.6, ad * .3).toFixed(3);
+      });
+      const k = Math.round(x);
+      setActive(loop ? mod(k, n) : Math.max(0, Math.min(n - 1, k)));
+    }
+    const pos = spring(draw, 0);
+    const clamp = (k) => (loop ? k : Math.max(0, Math.min(n - 1, k)));
+    const spacing = () => w * .94;
+    const place = () => draw(pos.x);
+    function measure() {
+      const sw = stage.clientWidth;
+      if (!sw) return;
+      w = Math.round(n === 1 ? Math.min(sw - 40, 720) : Math.min(sw * .78, 600));
+      radius = (w / 2) / Math.tan(STEP / 2) * 1.07;
+      ring.style.setProperty('--cw', w + 'px');
+      ring.style.setProperty('--ch', Math.round(w * .75) + 'px');
+      draw(pos.x);
+    }
+    const turn = (d) => pos.go(clamp(Math.round(pos.to) + d));
+    bPrev.addEventListener('click', () => turn(-1));
+    bNext.addEventListener('click', () => turn(1));
+    stage.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); turn(-1); }
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); turn(1); }
+    });
+    draggable(stage, {
+      enabled: () => n > 1,
+      start: () => { from = pos.x; pos.stop(); },
+      move: (dx) => {
+        let x = from - dx / spacing();
+        if (!loop) { if (x < 0) x *= .3; else if (x > n - 1) x = n - 1 + (x - n + 1) * .3; }
+        pos.set(x);
+      },
+      end: (v) => {
+        const vs = -v / spacing();
+        // Un geste court suffit pour passer à la photo suivante ; un geste vif en fait défiler plusieurs
+        const moved = pos.x - from;
+        const throwBy = Math.max(-2.4, Math.min(2.4, vs * .28)) + (Math.abs(moved) > .15 ? Math.sign(moved) * .35 : 0);
+        pos.go(clamp(Math.round(pos.x + throwBy)), vs);
+      },
+    });
+    // Pavé tactile d'ordinateur : balayage horizontal à deux doigts
+    let wheelT = 0;
+    stage.addEventListener('wheel', (ev) => {
+      if (n < 2 || Math.abs(ev.deltaX) <= Math.abs(ev.deltaY)) return;
+      ev.preventDefault();
+      const x = pos.x + ev.deltaX / spacing();
+      pos.set(loop ? x : Math.max(0, Math.min(n - 1, x)));
+      clearTimeout(wheelT);
+      wheelT = setTimeout(() => pos.go(clamp(Math.round(pos.x))), 110);
+    }, { passive: false });
+    // Souris : l'anneau s'incline légèrement vers le pointeur
+    if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
+      stage.addEventListener('pointermove', (ev) => {
+        const r = stage.getBoundingClientRect();
+        tiltY = (((ev.clientX - r.left) / r.width - .5) * 7).toFixed(2);
+        tiltX = ((.5 - (ev.clientY - r.top) / r.height) * 6).toFixed(2);
+        place();
+      });
+      stage.addEventListener('pointerleave', () => { tiltX = tiltY = 0; place(); });
+    }
+
+    const start = Math.min(ringIndex[e.id] || 0, n - 1);
+    pos.set(start);
+    // Première apparition : l'anneau arrive en tournant, pour montrer qu'il se manipule
+    let seen = null;
+    if (!reduceMotion && loop && ringIndex['vu-' + e.id] == null && 'IntersectionObserver' in window) {
+      pos.set(start - 1.6);
+      seen = new IntersectionObserver((en) => {
+        if (!en[0].isIntersecting) return;
+        seen.disconnect();
+        ringIndex['vu-' + e.id] = 1;
+        if (pos.x === start - 1.6) pos.go(start);
+      }, { threshold: .45 });
+      seen.observe(stage);
+    }
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(measure) : null;
+    if (ro) ro.observe(stage);
+    rings.push({ measure, stop() { pos.stop(); if (ro) ro.disconnect(); if (seen) seen.disconnect(); } });
+
+    return el('div', { class: 'c3', role: 'group', 'aria-label': tr(TXT.carrousel) + title }, [
+      stage,
+      el('div', { class: 'c3-bar' }, [
+        n > 1 ? count : null,
+        n > 1 ? el('div', { class: 'c3-nav' }, [bPrev, bNext]) : null,
+        capEl,
+        n > 1 ? el('p', { class: 'c3-hint', text: tr(TXT.indice) }) : null,
+      ]),
+    ]);
   }
 
   function shareRow(e) {
@@ -1095,12 +1406,14 @@
 
   function renderJournal() {
     const box = $('entries');
+    rings.forEach((r) => r.stop());
+    rings = [];
     box.textContent = '';
     const pub = data.etapes.map((e, i) => ({ e, i })).filter((x) => isPublished(x.e)).reverse();
     if (!pub.length) {
       box.appendChild(el('p', { class: 'journal-empty', text: t('chantier.vide') }));
     }
-    pub.forEach(({ e, i }, k) => {
+    pub.forEach(({ e, i }) => {
       const paras = richText(tr(e.texte));
       const head = el('header', { class: 'entry-head' }, [
         el('p', { class: 'entry-num num', 'aria-hidden': 'true', text: pad(i + 1) }),
@@ -1114,12 +1427,9 @@
         ]),
       ]);
       const vids = videosOf(e).map(videoBlock);
-      const grid = mosaic(e, k);
-      const nPhotos = photosOf(e).length;
-      const seeAll = nPhotos > 5 ? el('button', { class: 'link see-all', type: 'button', style: 'background:none;border:0;padding:0;cursor:pointer;font:inherit;font-weight:500' }, [el('span', { text: t('chantier.voir-tout', { n: nPhotos }) }), icon('i-arrow')]) : null;
-      if (seeAll) seeAll.addEventListener('click', () => openLightbox(orderedPhotos(e), 0, seeAll));
+      const grid = carousel(e);
       box.appendChild(el('article', { class: 'entry', id: e.id, 'aria-labelledby': e.id + '-t', 'data-reveal': true }, [
-        head, ...vids, grid, seeAll, (vids.length || grid) ? shareRow(e) : null,
+        head, ...vids, grid, (vids.length || grid) ? shareRow(e) : null,
       ]));
       box.lastChild.querySelector('.entry-title').id = e.id + '-t';
     });
@@ -1133,6 +1443,7 @@
       el('span', { class: 'n num', 'aria-hidden': 'true', text: pad(i + 1) }),
       el('div', {}, [el('b', { text: tr(e.titre) }), tr(e.texte) ? el('span', { text: tr(e.texte) }) : null]),
     ])));
+    rings.forEach((r) => r.measure());
     observeReveal();
   }
 
