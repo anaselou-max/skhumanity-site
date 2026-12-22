@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "maj": "2026-12-14T00:00:00.000Z",
+  "maj": "2026-12-22T05:30:00.000Z",
   "etapes": [
     {
       "id": "etape-1",
@@ -11,8 +11,8 @@
         "en": "Marking out the site and breaking ground"
       },
       "texte": {
-        "fr": "Le terrain de Dar As Sakina a été préparé, puis tracé à la chaux : au sol, on distingue déjà l'emprise de l'orphelinat. Les enfants, les anciens et les habitants du village se sont rassemblés autour de la pancarte officielle pour le premier coup de pelle, avant de lever les mains ensemble pour une invocation collective.\n\nUn premier pas, accompli dans la gratitude. Qu'Allah bénisse cette maison, les enfants qui y grandiront, et chacun de ceux qui ont aidé à la faire naître.",
-        "en": "The Dar As Sakina site has been prepared, then marked out in lime: the footprint of the orphanage can already be seen on the ground. The children, the elders and the people of the village gathered around the official banner for the first spade of earth, then raised their hands together in a collective prayer.\n\nA first step, taken with gratitude. May Allah bless this home, the children who will grow up in it, and everyone who helped bring it to life."
+        "fr": "Le terrain de Dar As Sakina a été préparé, puis tracé à la chaux : au sol, on distingue déjà l'emprise de l'orphelinat. Les enfants, les anciens et les habitants du village se sont rassemblés autour de la pancarte officielle pour le premier coup de pelle, avant de lever les mains ensemble pour une invocation collective.\n\n+ Terrain préparé\n+ Emprise de l'orphelinat tracée à la chaux\n+ Premier coup de pelle\n\nUn premier pas, accompli dans la gratitude. Qu'Allah bénisse cette maison, les enfants qui y grandiront, et chacun de ceux qui ont aidé à la faire naître.",
+        "en": "The Dar As Sakina site has been prepared, then marked out in lime: the footprint of the orphanage can already be seen on the ground. The children, the elders and the people of the village gathered around the official banner for the first spade of earth, then raised their hands together in a collective prayer.\n\n+ Site prepared\n+ Orphanage footprint marked out in lime\n+ First spade of earth\n\nA first step, taken with gratitude. May Allah bless this home, the children who will grow up in it, and everyone who helped bring it to life."
       },
       "couverture": "e1-07",
       "medias": [
@@ -128,15 +128,79 @@
     },
     {
       "id": "etape-2",
-      "statut": "a-venir",
-      "date": "",
-      "titre": { "fr": "Fondations", "en": "Foundations" },
-      "texte": {
-        "fr": "Creusement et coulage des fondations de l'orphelinat.",
-        "en": "Digging and pouring the orphanage foundations."
+      "statut": "en-cours",
+      "date": "2026-12",
+      "titre": {
+        "fr": "Fondations",
+        "en": "Foundations"
       },
-      "couverture": "",
-      "medias": []
+      "texte": {
+        "fr": "Après le tracé, le chantier est entré dans la phase des fondations. Les tranchées ont été creusées, un lit de briques a été posé au fond, puis les premiers murs ont commencé à monter, rang après rang. On devine déjà les pièces où vivront les enfants.\n\n+ Tranchées creusées\n+ Lit de briques posé au fond des tranchées\n- Murs de soubassement\n\nC'est la partie la plus discrète d'une maison, et pourtant celle qui porte tout le reste. Qu'Allah facilite le travail des ouvriers et bénisse chaque main qui y contribue.",
+        "en": "With the outline in place, work has moved on to the foundations. The trenches were dug, a bed of bricks was laid at the bottom, and the first walls have begun to rise, course by course. The rooms where the children will live can already be made out.\n\n+ Trenches dug\n+ Bed of bricks laid in the trenches\n- Base walls\n\nIt is the quietest part of a house, and yet the one that carries all the rest. May Allah ease the workers' task and bless every hand that contributes."
+      },
+      "couverture": "e2-03",
+      "medias": [
+        {
+          "id": "e2-video",
+          "type": "video",
+          "src": "/chantier/etape-2-video.mp4",
+          "affiche": "/chantier/etape-2-affiche.jpg",
+          "l": 718,
+          "h": 404,
+          "legende": {
+            "fr": "Les fondations en vidéo, avec la pancarte du chantier.",
+            "en": "The foundations on video, with the site banner."
+          }
+        },
+        {
+          "id": "e2-01",
+          "type": "photo",
+          "src": "/chantier/etape-2-01-lit-de-briques.jpg",
+          "mini": "/chantier/etape-2-01-lit-de-briques-800.jpg",
+          "l": 1600,
+          "h": 1200,
+          "legende": {
+            "fr": "Le lit de briques, posé au fond des tranchées.",
+            "en": "The bed of bricks, laid at the bottom of the trenches."
+          }
+        },
+        {
+          "id": "e2-02",
+          "type": "photo",
+          "src": "/chantier/etape-2-02-murs-de-soubassement.jpg",
+          "mini": "/chantier/etape-2-02-murs-de-soubassement-800.jpg",
+          "l": 1600,
+          "h": 1200,
+          "legende": {
+            "fr": "Les murs de soubassement montent, rang après rang.",
+            "en": "The base walls rise, course by course."
+          }
+        },
+        {
+          "id": "e2-03",
+          "type": "photo",
+          "src": "/chantier/etape-2-03-pieces-qui-se-dessinent.jpg",
+          "mini": "/chantier/etape-2-03-pieces-qui-se-dessinent-800.jpg",
+          "l": 1600,
+          "h": 1200,
+          "legende": {
+            "fr": "Les murs dessinent déjà les pièces de l'orphelinat.",
+            "en": "The walls already outline the rooms of the orphanage."
+          }
+        },
+        {
+          "id": "e2-04",
+          "type": "photo",
+          "src": "/chantier/etape-2-04-ouvriers-au-travail.jpg",
+          "mini": "/chantier/etape-2-04-ouvriers-au-travail-800.jpg",
+          "l": 1600,
+          "h": 1200,
+          "legende": {
+            "fr": "Les ouvriers à l'œuvre, derrière la pancarte du chantier.",
+            "en": "The workers on the job, behind the site banner."
+          }
+        }
+      ]
     },
     {
       "id": "etape-3",
